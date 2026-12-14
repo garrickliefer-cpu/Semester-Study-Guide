@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6th Grade Science Fall Exam Study Guide (On-Level - 80%)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop-in {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Sticky Student Info & Live Progress Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Title & On-Level Badge -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">6th Grade Science Fall Exam Study Guide</h1>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold uppercase tracking-wide">ON-LEVEL</span>
+            </div>
+            <p class="text-xs text-slate-500">Interactive Practice &amp; Self-Check Worksheet • 80% Mastery Required</p>
+          </div>
+        </div>
+
+        <!-- Progress & Score Pill -->
+        <div class="flex items-center justify-between md:justify-end gap-3">
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+            <span class="text-xs font-semibold text-slate-600">Progress:</span>
+            <span id="progress-text" class="text-xs font-bold text-emerald-700">0 / 24 Answered</span>
+            <div class="w-16 sm:w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="header-score-badge" class="hidden items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-full text-xs font-bold">
+            <span>Grade:</span>
+            <span id="header-score-value">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Metadata Inputs + Locked Course Goal Badge -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 pt-3 border-t border-slate-100">
+        <div>
+          <label for="student-name" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-0.5">Student Name <span class="text-rose-500">*</span></label>
+          <input type="text" id="student-name" placeholder="First and Last Name" class="w-full px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-0.5">
+            <label for="teacher-name" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Teacher <span class="text-rose-500">*</span></label>
+            <span id="teacher-locked-pill" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">Locked via Link</span>
+          </div>
+          <select id="teacher-name" class="w-full px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+            <option value="">-- Select Teacher --</option>
+            <option value="Eichenberger">Eichenberger</option>
+            <option value="Gourley">Gourley</option>
+            <option value="Liefer">Liefer</option>
+          </select>
+        </div>
+        <div>
+          <label for="student-period" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-0.5">Class Period <span class="text-rose-500">*</span></label>
+          <select id="student-period" class="w-full px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+            <option value="">-- Select Period --</option>
+            <option value="Period 1">Period 1</option>
+            <option value="Period 2">Period 2</option>
+            <option value="Period 3">Period 3</option>
+            <option value="Period 4">Period 4</option>
+            <option value="Period 5">Period 5</option>
+            <option value="Period 6">Period 6</option>
+            <option value="Period 7">Period 7</option>
+            <option value="Period 8">Period 8</option>
+          </select>
+        </div>
+        <div>
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-700 mb-0.5">Mastery Goal 🔒</span>
+          <div id="locked-goal-badge" class="w-full px-3 py-1.5 text-sm font-extrabold text-emerald-950 bg-emerald-50 border border-emerald-300 rounded-lg flex items-center justify-between">
+            <span id="locked-goal-label">On-Level — 80% Mastery Required</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Section Navigation Bar -->
+      <nav class="flex items-center gap-2 mt-3 overflow-x-auto pb-1">
+        <a href="#part-1" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition">Part 1: Forces &amp; Motion (Q1–6)</a>
+        <a href="#part-2" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition">Part 2: Energy &amp; Waves (Q7–12)</a>
+        <a href="#part-3" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 transition">Part 3: Seasons &amp; Tides (Q13–24)</a>
+        <a href="#submit-section" class="shrink-0 ml-auto px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">Grade &amp; Submit ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <span id="toast-icon">✅</span>
+      <span id="toast-message">Notification</span>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (Replaces confirm) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl animate-pop-in space-y-4">
+      <div class="flex items-center gap-3 text-rose-600">
+        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900">Clear All Answers?</h3>
+      </div>
+      <p class="text-sm text-slate-600">This will erase all your selected answers, scores, and practice progress on this device so you can start fresh. Are you sure?</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">Cancel</button>
+        <button type="button" onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">Yes, Clear Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-10">
+
+    <!-- ========================================================= -->
+    <!-- PART 1: FORCES AND MOTION                                 -->
+    <!-- ========================================================= -->
+    <section id="part-1" class="scroll-mt-44 space-y-5">
+      <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-5 text-white shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold uppercase tracking-wider mb-1">Part 1 of 3</span>
+            <h2 class="text-2xl font-extrabold">Forces and Motion</h2>
+            <p class="text-blue-100 text-sm mt-0.5">TEKS 6.7.A, 6.7.B, 6.7.C • Questions 1–6</p>
+          </div>
+          <button type="button" onclick="toggleNotes('notes-part-1', this)" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-semibold text-sm shadow-sm transition">
+            <span>📖 Hide Study Notes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Part 1 Reference Notes -->
+      <div id="notes-part-1" class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden">
+        <div class="bg-blue-50/80 px-5 py-3 border-b border-blue-100 flex items-center justify-between">
+          <h3 class="font-bold text-blue-900 text-sm uppercase tracking-wider">What to Know — Vocabulary &amp; Key Rules</h3>
+          <span class="text-xs text-blue-600 font-medium">Reference Guide</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+                <th class="py-2.5 px-4 font-bold w-1/3 sm:w-1/4">Term</th>
+                <th class="py-2.5 px-4 font-bold">What it means</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Gravity</td><td class="py-2.5 px-4 text-slate-700">A pull between objects. Earth's gravity pulls objects down.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Friction</td><td class="py-2.5 px-4 text-slate-700">A force that resists motion between things that touch. Air resistance is a type of friction.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Normal force</td><td class="py-2.5 px-4 text-slate-700">The push of a surface on an object, at a right angle (perpendicular) to the surface.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Applied force</td><td class="py-2.5 px-4 text-slate-700">A push or pull by a person or object.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Magnetism</td><td class="py-2.5 px-4 text-slate-700">A push or pull between magnets, or between a magnet and some metals.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Net force</td><td class="py-2.5 px-4 text-slate-700">The total of all forces on an object, measured in newtons (N). <strong>Same direction: add. Opposite directions: subtract.</strong></td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Balanced forces</td><td class="py-2.5 px-4 text-slate-700">Net force is <strong>0 N</strong>, so the object's motion does not change.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Unbalanced forces</td><td class="py-2.5 px-4 text-slate-700">Net force is <strong>not 0 N</strong>, so the object's motion changes in the direction of the net force.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Newton's Third Law</td><td class="py-2.5 px-4 text-slate-700">Forces come in pairs. When one object pushes another, the second pushes back at the same time, with equal force, in the opposite direction.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Question 1 -->
+      <article id="card-q1" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 mb-1">Question 1 • TEKS 6.7.A</span>
+            <p class="font-semibold text-slate-900 text-base">Choose <span class="underline decoration-blue-500 decoration-2">all</span> the examples that demonstrate the force of friction.</p>
+          </div>
+          <span id="badge-q1" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2.5">
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q1" value="A" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> A sled slowing down as it slides across gravel</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q1" value="B" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> Striking a match against its box</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q1" value="C" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> Air pushing against an open parachute as a skydiver falls</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q1" value="D" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> An apple hanging still from a tree branch</span>
+          </label>
+        </div>
+        <div id="feedback-q1" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 2 -->
+      <article id="card-q2" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 mb-1">Question 2 • TEKS 6.7.A</span>
+            <p class="font-semibold text-slate-900 text-base">A textbook rests on a level desk. Which statements describe the forces acting on the book? <span class="underline decoration-blue-500 decoration-2">Select all that apply.</span></p>
+          </div>
+          <span id="badge-q2" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2.5">
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q2" value="A" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> Friction pushes up on the book to keep it from sinking into the desk.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q2" value="B" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> Earth's gravity pulls down on the book.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q2" value="C" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> The normal force pulls the book down toward the desk.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q2" value="D" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> The desk pushes up on the book with a normal force equal to the book's weight.</span>
+          </label>
+        </div>
+        <div id="feedback-q2" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 3 -->
+      <article id="card-q3" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 mb-1">Question 3 • TEKS 6.7.B</span>
+            <p class="font-semibold text-slate-900 text-base">Two students move a heavy cart.</p>
+          </div>
+          <span id="badge-q3" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-4 text-sm text-slate-800">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 leading-relaxed">
+            <strong>Part A.</strong> Both push to the right, one with <strong>65 N</strong> and the other with <strong>90 N</strong>. The net force is
+            <input type="number" id="q3a-val" placeholder="?" class="mx-1 w-20 px-2.5 py-1 text-center font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            N to the right.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 leading-relaxed">
+            <strong>Part B.</strong> Later, one pushes with <strong>65 N</strong> to the right and the other pushes with <strong>90 N</strong> to the left. The net force is
+            <input type="number" id="q3b-val" placeholder="?" class="mx-1 w-20 px-2.5 py-1 text-center font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            N to the
+            <select id="q3b-dir" class="mx-1 px-2.5 py-1 font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="">-- choose --</option>
+              <option value="left">left</option>
+              <option value="right">right</option>
+            </select>.
+          </div>
+        </div>
+        <div id="feedback-q3" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 4 -->
+      <article id="card-q4" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 mb-1">Question 4 • TEKS 6.7.B</span>
+            <p class="font-semibold text-slate-900 text-base">A lamp hangs from the ceiling without moving. Which statement best describes the forces on the lamp?</p>
+          </div>
+          <span id="badge-q4" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q4" value="A" class="w-4 h-4 text-emerald-600 border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> The forces are unbalanced, so the lamp stays at rest.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q4" value="B" class="w-4 h-4 text-emerald-600 border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> The forces are unbalanced, so the lamp moves.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q4" value="C" class="w-4 h-4 text-emerald-600 border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> The forces are balanced, so the lamp moves.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q4" value="D" class="w-4 h-4 text-emerald-600 border-slate-300 focus:ring-emerald-500" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> The forces are balanced, so the lamp stays at rest.</span>
+          </label>
+        </div>
+        <div id="feedback-q4" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 5 -->
+      <article id="card-q5" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 mb-1">Question 5 • TEKS 6.7.C, 6.3.A</span>
+            <p class="font-semibold text-slate-900 text-base">A boy stands in a canoe floating on a still lake. He faces north and jumps forward onto a dock.</p>
+          </div>
+          <span id="badge-q5" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-sm font-bold text-slate-800 mb-2">Part A. Which direction does the canoe move?</p>
+            <div class="space-y-1.5">
+              <label class="flex items-center gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50/50 cursor-pointer">
+                <input type="radio" name="q5a" value="A" class="w-4 h-4 text-emerald-600" />
+                <span class="text-sm"><strong>A.</strong> north</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50/50 cursor-pointer">
+                <input type="radio" name="q5a" value="B" class="w-4 h-4 text-emerald-600" />
+                <span class="text-sm"><strong>B.</strong> south</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50/50 cursor-pointer">
+                <input type="radio" name="q5a" value="C" class="w-4 h-4 text-emerald-600" />
+                <span class="text-sm"><strong>C.</strong> east</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50/50 cursor-pointer">
+                <input type="radio" name="q5a" value="D" class="w-4 h-4 text-emerald-600" />
+                <span class="text-sm"><strong>D.</strong> west</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-sm font-bold text-slate-800 mb-2">Part B. Which statement best supports your answer to Part A?</p>
+            <div class="space-y-1.5">
+              <label class="flex items-start gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50/50 cursor-pointer">
+                <input type="radio" name="q5b" value="A" class="mt-0.5 w-4 h-4 text-emerald-600" />
+                <span class="text-xs sm:text-sm"><strong>A.</strong> Gravity pulls the canoe in the direction of the jump.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50/50 cursor-pointer">
+                <input type="radio" name="q5b" value="B" class="mt-0.5 w-4 h-4 text-emerald-600" />
+                <span class="text-xs sm:text-sm"><strong>B.</strong> The boy pushes on the canoe, but the canoe does not push on the boy.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50/50 cursor-pointer">
+                <input type="radio" name="q5b" value="C" class="mt-0.5 w-4 h-4 text-emerald-600" />
+                <span class="text-xs sm:text-sm"><strong>C.</strong> The boy and the canoe push on each other in opposite directions.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50/50 cursor-pointer">
+                <input type="radio" name="q5b" value="D" class="mt-0.5 w-4 h-4 text-emerald-600" />
+                <span class="text-xs sm:text-sm"><strong>D.</strong> The boy and the canoe push on each other in the same direction.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div id="feedback-q5" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 6 -->
+      <article id="card-q6" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 mb-1">Question 6 • TEKS 6.7.C</span>
+            <p class="font-semibold text-slate-900 text-base">A swimmer pushes against a pool wall with a force of 300 N. What does the wall do?</p>
+          </div>
+          <span id="badge-q6" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q6" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> It pushes on the swimmer with 300 N at the same time.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q6" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> It pushes on the swimmer with 600 N at the same time.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q6" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> It pushes on the swimmer with 150 N a moment later.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q6" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> It does not push, because walls cannot move.</span>
+          </label>
+        </div>
+        <div id="feedback-q6" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 2: ENERGY AND WAVES                                  -->
+    <!-- ========================================================= -->
+    <section id="part-2" class="scroll-mt-44 space-y-5">
+      <div class="bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl p-5 text-white shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold uppercase tracking-wider mb-1">Part 2 of 3</span>
+            <h2 class="text-2xl font-extrabold">Energy and Waves</h2>
+            <p class="text-amber-100 text-sm mt-0.5">TEKS 6.8.A, 6.8.B, 6.8.C • Questions 7–12</p>
+          </div>
+          <button type="button" onclick="toggleNotes('notes-part-2', this)" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-amber-700 hover:bg-amber-50 font-semibold text-sm shadow-sm transition">
+            <span>📖 Hide Study Notes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Part 2 Reference Notes & Wave Diagrams -->
+      <div id="notes-part-2" class="bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
+        <div class="bg-amber-50/80 px-5 py-3 border-b border-amber-100 flex items-center justify-between">
+          <h3 class="font-bold text-amber-900 text-sm uppercase tracking-wider">What to Know — Energy Forms &amp; Wave Diagrams</h3>
+          <span class="text-xs text-amber-700 font-medium">Reference Guide</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+                <th class="py-2.5 px-4 font-bold w-1/3 sm:w-1/4">Term</th>
+                <th class="py-2.5 px-4 font-bold">What it means</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Kinetic energy</td><td class="py-2.5 px-4 text-slate-700">Energy of motion. Depends on <strong>mass and speed</strong>.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Gravitational potential energy</td><td class="py-2.5 px-4 text-slate-700">Energy stored because of height. Depends on <strong>mass and height</strong>.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Elastic potential energy</td><td class="py-2.5 px-4 text-slate-700">Energy stored by stretching or squeezing, as in a spring or rubber band.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Chemical potential energy</td><td class="py-2.5 px-4 text-slate-700">Energy stored in food, fuel, and batteries.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Energy transformation</td><td class="py-2.5 px-4 text-slate-700">Energy changing form, such as electrical to light. Energy is never created or destroyed.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Photosynthesis</td><td class="py-2.5 px-4 text-slate-700">How plants change light energy into chemical energy (food).</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Transverse wave</td><td class="py-2.5 px-4 text-slate-700">Particles move perpendicular (at a right angle) to the wave's direction. Has crests and troughs. Example: a wave on a rope. Light is also transverse and can travel through empty space.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Longitudinal wave</td><td class="py-2.5 px-4 text-slate-700">Particles move parallel to (back and forth along) the wave's direction. Has compressions and rarefactions. Example: sound.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-5 py-3 bg-amber-50/40 border-t border-amber-100 text-xs font-medium text-slate-700">
+          All waves transfer energy and have a <strong>wavelength</strong>, a <strong>frequency</strong>, and a <strong>period</strong> (the time for one wavelength to pass a point).
+        </div>
+        <!-- Custom SVG Diagrams for Transverse and Longitudinal Waves -->
+        <div class="p-5 border-t border-slate-200 bg-white">
+          <svg viewBox="0 0 720 265" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Transverse wave and Longitudinal wave diagrams">
+            <!-- Transverse Wave -->
+            <text x="15" y="22" font-family="Inter, sans-serif" font-weight="700" font-size="15" fill="#1e293b">Transverse wave</text>
+            <text x="95" y="45" font-family="Inter, sans-serif" font-size="13" fill="#334155" text-anchor="middle">crest</text>
+            <text x="175" y="135" font-family="Inter, sans-serif" font-size="13" fill="#334155" text-anchor="middle">trough</text>
+            <line x1="255" y1="36" x2="415" y2="36" stroke="#1e293b" stroke-width="2" />
+            <line x1="255" y1="30" x2="255" y2="42" stroke="#1e293b" stroke-width="2" />
+            <line x1="415" y1="30" x2="415" y2="42" stroke="#1e293b" stroke-width="2" />
+            <text x="335" y="28" font-family="Inter, sans-serif" font-size="13" fill="#334155" text-anchor="middle">wavelength</text>
+            <line x1="55" y1="85" x2="535" y2="85" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5" />
+            <path d="M 55 85 Q 95 20, 135 85 T 215 85 T 295 85 T 375 85 T 455 85 T 535 85" fill="none" stroke="#0f172a" stroke-width="2.8" />
+            <text x="615" y="72" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">wave travels</text>
+            <line x1="555" y1="85" x2="670" y2="85" stroke="#0f172a" stroke-width="2.5" />
+            <polygon points="682,85 668,78 668,92" fill="#0f172a" />
+            <line x1="570" y1="105" x2="570" y2="140" stroke="#0f172a" stroke-width="2.5" />
+            <polygon points="570,96 563,108 577,108" fill="#0f172a" />
+            <polygon points="570,149 563,137 577,137" fill="#0f172a" />
+            <text x="585" y="126" font-family="Inter, sans-serif" font-size="12" fill="#334155">particles</text>
+
+            <!-- Longitudinal Wave -->
+            <text x="15" y="170" font-family="Inter, sans-serif" font-weight="700" font-size="15" fill="#1e293b">Longitudinal wave</text>
+            <g stroke="#0f172a" stroke-width="1.8">
+              <line x1="55" y1="185" x2="55" y2="225" />
+              <line x1="73" y1="185" x2="73" y2="225" />
+              <line x1="91" y1="185" x2="91" y2="225" />
+              <line x1="107" y1="185" x2="107" y2="225" />
+              <line x1="120" y1="185" x2="120" y2="225" />
+              <line x1="126" y1="185" x2="126" y2="225" />
+              <line x1="131" y1="185" x2="131" y2="225" />
+              <line x1="135" y1="185" x2="135" y2="225" />
+              <line x1="139" y1="185" x2="139" y2="225" />
+              <line x1="144" y1="185" x2="144" y2="225" />
+              <line x1="150" y1="185" x2="150" y2="225" />
+              <line x1="163" y1="185" x2="163" y2="225" />
+              <line x1="180" y1="185" x2="180" y2="225" />
+              <line x1="200" y1="185" x2="200" y2="225" />
+              <line x1="220" y1="185" x2="220" y2="225" />
+              <line x1="240" y1="185" x2="240" y2="225" />
+              <line x1="258" y1="185" x2="258" y2="225" />
+              <line x1="272" y1="185" x2="272" y2="225" />
+              <line x1="278" y1="185" x2="278" y2="225" />
+              <line x1="283" y1="185" x2="283" y2="225" />
+              <line x1="287" y1="185" x2="287" y2="225" />
+              <line x1="291" y1="185" x2="291" y2="225" />
+              <line x1="296" y1="185" x2="296" y2="225" />
+              <line x1="302" y1="185" x2="302" y2="225" />
+              <line x1="316" y1="185" x2="316" y2="225" />
+              <line x1="335" y1="185" x2="335" y2="225" />
+              <line x1="355" y1="185" x2="355" y2="225" />
+              <line x1="375" y1="185" x2="375" y2="225" />
+              <line x1="395" y1="185" x2="395" y2="225" />
+              <line x1="412" y1="185" x2="412" y2="225" />
+              <line x1="426" y1="185" x2="426" y2="225" />
+              <line x1="432" y1="185" x2="432" y2="225" />
+              <line x1="437" y1="185" x2="437" y2="225" />
+              <line x1="441" y1="185" x2="441" y2="225" />
+              <line x1="445" y1="185" x2="445" y2="225" />
+              <line x1="450" y1="185" x2="450" y2="225" />
+              <line x1="456" y1="185" x2="456" y2="225" />
+              <line x1="472" y1="185" x2="472" y2="225" />
+              <line x1="492" y1="185" x2="492" y2="225" />
+              <line x1="512" y1="185" x2="512" y2="225" />
+              <line x1="532" y1="185" x2="532" y2="225" />
+            </g>
+            <text x="135" y="244" font-family="Inter, sans-serif" font-size="13" fill="#334155" text-anchor="middle">compression</text>
+            <line x1="210" y1="245" x2="210" y2="233" stroke="#0f172a" stroke-width="2" />
+            <polygon points="210,226 204,236 216,236" fill="#0f172a" />
+            <text x="210" y="259" font-family="Inter, sans-serif" font-size="13" fill="#334155" text-anchor="middle">rarefaction</text>
+            <text x="615" y="182" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">wave travels</text>
+            <line x1="555" y1="194" x2="670" y2="194" stroke="#0f172a" stroke-width="2.5" />
+            <polygon points="682,194 668,187 668,201" fill="#0f172a" />
+            <line x1="575" y1="222" x2="655" y2="222" stroke="#0f172a" stroke-width="2.5" />
+            <polygon points="565,222 577,215 577,229" fill="#0f172a" />
+            <polygon points="665,222 653,215 653,229" fill="#0f172a" />
+            <text x="615" y="242" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">particles</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Question 7 -->
+      <article id="card-q7" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200 mb-1">Question 7 • TEKS 6.8.A</span>
+            <p class="font-semibold text-slate-900 text-base">Choose from the word bank to complete each sentence. You will not use every choice.</p>
+          </div>
+          <span id="badge-q7" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="mb-4 px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950">
+          <strong>Word bank:</strong> mass and speed &bull; mass and height &bull; speed and temperature &bull; height and color
+        </div>
+        <div class="space-y-3.5 text-sm text-slate-800">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 leading-relaxed">
+            1. A bowling ball rolling fast has more kinetic energy than the same ball rolling slowly, because kinetic energy depends on
+            <select id="q7-1" class="mx-1 px-2.5 py-1 font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="">-- select from word bank --</option>
+              <option value="mass and speed">mass and speed</option>
+              <option value="mass and height">mass and height</option>
+              <option value="speed and temperature">speed and temperature</option>
+              <option value="height and color">height and color</option>
+            </select>.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 leading-relaxed">
+            2. A book on the top shelf has more gravitational potential energy than the same book on the bottom shelf, because gravitational potential energy depends on
+            <select id="q7-2" class="mx-1 px-2.5 py-1 font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="">-- select from word bank --</option>
+              <option value="mass and speed">mass and speed</option>
+              <option value="mass and height">mass and height</option>
+              <option value="speed and temperature">speed and temperature</option>
+              <option value="height and color">height and color</option>
+            </select>.
+          </div>
+        </div>
+        <div id="feedback-q7" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 8 -->
+      <article id="card-q8" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200 mb-1">Question 8 • TEKS 6.8.A</span>
+            <p class="font-semibold text-slate-900 text-base">Lena launches a foam ball with a toy slingshot. She claims that pulling the rubber band back farther will make the ball fly farther. <span class="underline decoration-amber-500 decoration-2">Select the two reasons</span> that support her claim.</p>
+          </div>
+          <span id="badge-q8" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2.5">
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q8" value="A" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> The ball will have more kinetic energy before it is released.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q8" value="B" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> The rubber band will have more elastic potential energy before release.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q8" value="C" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> The rubber band will have more elastic potential energy after release.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q8" value="D" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> The ball will have more kinetic energy just after it is released.</span>
+          </label>
+        </div>
+        <div id="feedback-q8" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 9 -->
+      <article id="card-q9" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200 mb-1">Question 9 • TEKS 6.8.B, 6.5.E</span>
+            <p class="font-semibold text-slate-900 text-base">Two toy cars use the same kind of battery and travel at the same speed. The motor in Car 1 gets very hot. The motor in Car 2 stays cool. Why does the battery in Car 2 last longer?</p>
+          </div>
+          <span id="badge-q9" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q9" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> Less thermal energy is transformed into motion.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q9" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> Less electrical energy is transformed into thermal energy.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q9" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> More electrical energy is created by the motor.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q9" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> More chemical energy is transformed into sound energy.</span>
+          </label>
+        </div>
+        <div id="feedback-q9" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 10 -->
+      <article id="card-q10" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200 mb-1">Question 10 • TEKS 6.8.B</span>
+            <p class="font-semibold text-slate-900 text-base">Students use wires to connect a battery, a switch, and a buzzer. Which energy transformations happen when they close the switch and the buzzer sounds?</p>
+          </div>
+          <span id="badge-q10" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q10" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> electrical to chemical to sound</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q10" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> sound to electrical to chemical</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q10" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> chemical to sound to electrical</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q10" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> chemical to electrical to sound</span>
+          </label>
+        </div>
+        <div id="feedback-q10" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 11 -->
+      <article id="card-q11" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200 mb-1">Question 11 • TEKS 6.8.C</span>
+            <p class="font-semibold text-slate-900 text-base">Which two statements are true of <span class="underline decoration-amber-500 decoration-2">both</span> transverse and longitudinal waves? (Select 2)</p>
+          </div>
+          <span id="badge-q11" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q11" value="A" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> They transfer energy from one place to another.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q11" value="B" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> They have compressions and rarefactions.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q11" value="C" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> They move particles at a right angle to the wave's direction.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q11" value="D" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> They can travel through empty space.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q11" value="E" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>E.</strong> They have a wavelength and a frequency.</span>
+          </label>
+        </div>
+        <div id="feedback-q11" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 12 (Answer key verified: C - transverse wave) -->
+      <article id="card-q12" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200 mb-1">Question 12 • TEKS 6.8.C</span>
+            <p class="font-semibold text-slate-900 text-base">A student shakes the end of a rope up and down. The wave travels along the rope to the right, while each piece of the rope moves up and down. What kind of wave is this?</p>
+          </div>
+          <span id="badge-q12" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q12" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> longitudinal wave</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q12" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> sound wave</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q12" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> transverse wave</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q12" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> compression wave</span>
+          </label>
+        </div>
+        <div id="feedback-q12" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 3: SEASONS AND TIDES                                 -->
+    <!-- ========================================================= -->
+    <section id="part-3" class="scroll-mt-44 space-y-5">
+      <div class="bg-gradient-to-r from-teal-600 to-emerald-600 rounded-2xl p-5 text-white shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold uppercase tracking-wider mb-1">Part 3 of 3</span>
+            <h2 class="text-2xl font-extrabold">Seasons and Tides</h2>
+            <p class="text-teal-100 text-sm mt-0.5">TEKS 6.9.A, 6.9.B • Questions 13–24</p>
+          </div>
+          <button type="button" onclick="toggleNotes('notes-part-3', this)" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-teal-700 hover:bg-teal-50 font-semibold text-sm shadow-sm transition">
+            <span>📖 Hide Study Notes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Part 3 Reference Notes & Tide Diagrams -->
+      <div id="notes-part-3" class="bg-white rounded-2xl border border-teal-200 shadow-sm overflow-hidden">
+        <div class="bg-teal-50/80 px-5 py-3 border-b border-teal-100 flex items-center justify-between">
+          <h3 class="font-bold text-teal-900 text-sm uppercase tracking-wider">What to Know — Seasons, Tides &amp; Moon Alignment</h3>
+          <span class="text-xs text-teal-700 font-medium">Reference Guide</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+                <th class="py-2.5 px-4 font-bold w-1/3 sm:w-1/4">Term</th>
+                <th class="py-2.5 px-4 font-bold">What it means</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Cause of seasons</td><td class="py-2.5 px-4 text-slate-700">Earth's axis is tilted and always points the same way as Earth revolves around the Sun. Distance from the Sun does not cause seasons.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Summer</td><td class="py-2.5 px-4 text-slate-700">Your hemisphere is tilted toward the Sun and gets the most direct sunlight.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Winter</td><td class="py-2.5 px-4 text-slate-700">Your hemisphere is tilted away from the Sun and gets the least direct sunlight.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Solstice</td><td class="py-2.5 px-4 text-slate-700">Summer solstice: midday Sun is highest. Winter solstice: midday Sun is lowest.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Equinox</td><td class="py-2.5 px-4 text-slate-700">First day of spring or fall. Neither hemisphere is tilted toward the Sun.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Opposite hemispheres</td><td class="py-2.5 px-4 text-slate-700">When it is summer in the north, it is winter in the south.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Cause of tides</td><td class="py-2.5 px-4 text-slate-700">The gravity of the Moon and the Sun. The Moon has the greater effect because it is much closer.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Daily tides</td><td class="py-2.5 px-4 text-slate-700">Most coasts have two high and two low tides a day. High to low takes about <strong>6 hours</strong>. High to high, or low to low, takes about <strong>12 hours</strong>.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Spring tide</td><td class="py-2.5 px-4 text-slate-700">Sun, Moon, and Earth line up (<strong>new or full moon</strong>). Highest highs and lowest lows: the greatest tidal range.</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-slate-900">Neap tide</td><td class="py-2.5 px-4 text-slate-700">Sun and Moon are at a right angle (<strong>first or last quarter moon</strong>). The smallest tidal range.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Spring Tide and Neap Tide Diagrams -->
+        <div class="p-5 border-t border-slate-200 bg-white">
+          <svg viewBox="0 0 680 280" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Spring tide and Neap tide alignment diagrams">
+            <text x="15" y="22" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#1e293b">Spring tide: Sun, Moon, and Earth in a line</text>
+            <circle cx="80" cy="80" r="42" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+            <text x="80" y="85" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Sun</text>
+            <circle cx="275" cy="80" r="16" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
+            <text x="275" y="114" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">New moon</text>
+            <ellipse cx="415" cy="80" rx="64" ry="34" fill="#bae6fd" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="415" cy="80" r="30" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <text x="415" y="84" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Earth</text>
+            <circle cx="555" cy="80" r="16" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
+            <text x="555" y="114" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">Full moon</text>
+
+            <line x1="15" y1="132" x2="665" y2="132" stroke="#cbd5e1" stroke-width="1.5" />
+
+            <text x="15" y="156" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#1e293b">Neap tide: Sun and Moon at a right angle</text>
+            <circle cx="80" cy="215" r="42" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+            <text x="80" y="220" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Sun</text>
+            <line x1="130" y1="215" x2="365" y2="215" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,5" />
+            <circle cx="415" cy="158" r="14" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
+            <text x="442" y="162" font-family="Inter, sans-serif" font-size="12" fill="#334155">First or last quarter moon</text>
+            <ellipse cx="415" cy="215" rx="38" ry="44" fill="#bae6fd" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="415" cy="215" r="30" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <text x="415" y="219" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Earth</text>
+            <circle cx="415" cy="266" r="14" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Question 13 (Clarified prompt: Location B, Northern Hemisphere, toward) -->
+      <article id="card-q13" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 13 • TEKS 6.9.A, 6.3.A</span>
+            <p class="font-semibold text-slate-900 text-base">Use the diagram to select the correct choice in each set.</p>
+          </div>
+          <span id="badge-q13" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- SVG Sun's Rays & Tilted Earth -->
+        <div class="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <svg viewBox="0 0 640 270" class="w-full max-w-xl mx-auto h-auto" role="img" aria-label="Sun's rays hitting a tilted Earth at Locations A, B, C, and D">
+            <text x="105" y="24" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#0f172a" text-anchor="middle">Sun's rays</text>
+            <g stroke="#0f172a" stroke-width="2.2">
+              <line x1="25" y1="45" x2="185" y2="45" /><polygon points="198,45 182,38 182,52" fill="#0f172a" />
+              <line x1="25" y1="70" x2="185" y2="70" /><polygon points="198,70 182,63 182,77" fill="#0f172a" />
+              <line x1="25" y1="95" x2="185" y2="95" /><polygon points="198,95 182,88 182,102" fill="#0f172a" />
+              <line x1="25" y1="120" x2="185" y2="120" /><polygon points="198,120 182,113 182,127" fill="#0f172a" />
+              <line x1="25" y1="145" x2="185" y2="145" /><polygon points="198,145 182,138 182,152" fill="#0f172a" />
+              <line x1="25" y1="170" x2="185" y2="170" /><polygon points="198,170 182,163 182,177" fill="#0f172a" />
+              <line x1="25" y1="195" x2="185" y2="195" /><polygon points="198,195 182,188 182,202" fill="#0f172a" />
+              <line x1="25" y1="220" x2="185" y2="220" /><polygon points="198,220 182,213 182,227" fill="#0f172a" />
+              <line x1="25" y1="245" x2="185" y2="245" /><polygon points="198,245 182,238 182,252" fill="#0f172a" />
+            </g>
+
+            <!-- Earth Circle -->
+            <path d="M 420 47 A 98 98 0 0 0 420 243 Z" fill="#f8fafc" />
+            <path d="M 420 47 A 98 98 0 0 1 420 243 Z" fill="#64748b" />
+            <line x1="420" y1="47" x2="420" y2="243" stroke="#94a3b8" stroke-width="1" />
+            <circle cx="420" cy="145" r="98" fill="none" stroke="#0f172a" stroke-width="2.5" />
+
+            <!-- Tilted Axis -->
+            <line x1="382" y1="54" x2="372" y2="31" stroke="#0f172a" stroke-width="2.8" />
+            <polygon points="368,21 365,37 380,31" fill="#0f172a" />
+            <text x="430" y="34" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0f172a">North Pole</text>
+            <line x1="458" y1="236" x2="468" y2="258" stroke="#0f172a" stroke-width="2.8" />
+
+            <!-- Tilted Equator -->
+            <line x1="329" y1="183" x2="511" y2="107" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,5" />
+            <text x="415" y="139" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f172a" transform="rotate(-22.6 415 139)">Equator</text>
+
+            <!-- Locations A, B, C, D -->
+            <circle cx="355" cy="72" r="6" fill="#0f172a" />
+            <text x="342" y="70" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="end">Location A</text>
+
+            <circle cx="322" cy="145" r="6" fill="#0f172a" />
+            <text x="308" y="150" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="end">Location B</text>
+
+            <circle cx="355" cy="218" r="6" fill="#0f172a" />
+            <text x="342" y="232" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="end">Location C</text>
+
+            <circle cx="400" cy="241" r="6" fill="#0f172a" />
+            <text x="388" y="256" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="end">Location D</text>
+          </svg>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed">
+          Location
+          <select id="q13-loc" class="mx-1 px-2.5 py-1 font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <option value="">-- select --</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+          is receiving the most direct sunlight because the
+          <select id="q13-hemi" class="mx-1 px-2.5 py-1 font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <option value="">-- select --</option>
+            <option value="Northern">Northern</option>
+            <option value="Southern">Southern</option>
+          </select>
+          Hemisphere is tilted
+          <select id="q13-dir" class="mx-1 px-2.5 py-1 font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <option value="">-- select --</option>
+            <option value="toward">toward</option>
+            <option value="away from">away from</option>
+          </select>
+          the Sun.
+        </div>
+        <div id="feedback-q13" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 14 -->
+      <article id="card-q14" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 14 • TEKS 6.9.A, 6.5.A</span>
+            <p class="font-semibold text-slate-900 text-base">Which <span class="underline decoration-teal-500 decoration-2">two</span> of these work together to cause Earth's seasons?</p>
+          </div>
+          <span id="badge-q14" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q14" value="A" class="w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> The Moon's revolution around Earth</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q14" value="B" class="w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> The tilt of Earth's axis</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q14" value="C" class="w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> Earth's daily rotation on its axis</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q14" value="D" class="w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> Earth's revolution around the Sun</span>
+          </label>
+        </div>
+        <div id="feedback-q14" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 15 (Verified Answer Key: Pos 1 = winter, Pos 2 = spring, Pos 3 = summer, Pos 4 = fall) -->
+      <article id="card-q15" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 15 • TEKS 6.9.A, 6.1.G</span>
+            <p class="font-semibold text-slate-900 text-base">The model shows Earth at four positions in its orbit. Select the season in <strong>Texas (Northern Hemisphere)</strong> at each position: winter, spring, summer, or fall.</p>
+          </div>
+          <span id="badge-q15" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- SVG Orbit Diagram (North Pole tilted left '\') -->
+        <div class="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <svg viewBox="0 0 640 320" class="w-full max-w-xl mx-auto h-auto" role="img" aria-label="Earth orbiting the Sun at Positions 1, 2, 3, and 4 with North Pole tilted left">
+            <ellipse cx="320" cy="160" rx="220" ry="105" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6,6" />
+            <polygon points="150,86 168,72 174,88" fill="#0f172a" />
+            <polygon points="168,248 150,234 162,222" fill="#0f172a" />
+            <polygon points="488,234 470,248 466,232" fill="#0f172a" />
+            <polygon points="472,72 490,86 478,98" fill="#0f172a" />
+
+            <circle cx="320" cy="160" r="42" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+            <text x="320" y="165" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Sun</text>
+
+            <!-- Position 4 -->
+            <circle cx="320" cy="55" r="30" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
+            <line x1="292" y1="67" x2="348" y2="43" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="305" y1="20" x2="335" y2="90" stroke="#0f172a" stroke-width="2.5" />
+            <text x="292" y="22" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">N</text>
+            <text x="370" y="42" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Position 4</text>
+
+            <!-- Position 1 -->
+            <circle cx="100" cy="160" r="30" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
+            <line x1="72" y1="172" x2="128" y2="148" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="85" y1="125" x2="115" y2="195" stroke="#0f172a" stroke-width="2.5" />
+            <text x="72" y="127" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">N</text>
+            <text x="35" y="242" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Position 1</text>
+
+            <!-- Position 2 -->
+            <circle cx="320" cy="265" r="30" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
+            <line x1="292" y1="277" x2="348" y2="253" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="305" y1="230" x2="335" y2="300" stroke="#0f172a" stroke-width="2.5" />
+            <text x="292" y="232" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">N</text>
+            <text x="370" y="295" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Position 2</text>
+
+            <!-- Position 3 -->
+            <circle cx="540" cy="160" r="30" fill="#e0f2fe" stroke="#0f172a" stroke-width="2" />
+            <line x1="512" y1="172" x2="568" y2="148" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="525" y1="125" x2="555" y2="195" stroke="#0f172a" stroke-width="2.5" />
+            <text x="512" y="127" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">N</text>
+            <text x="530" y="242" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Position 3</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="q15-1" class="block text-xs font-bold text-slate-600 uppercase mb-1">Position 1</label>
+            <select id="q15-1" class="w-full px-2.5 py-1.5 text-sm font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+              <option value="">-- season --</option>
+              <option value="winter">winter</option>
+              <option value="spring">spring</option>
+              <option value="summer">summer</option>
+              <option value="fall">fall</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="q15-2" class="block text-xs font-bold text-slate-600 uppercase mb-1">Position 2</label>
+            <select id="q15-2" class="w-full px-2.5 py-1.5 text-sm font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+              <option value="">-- season --</option>
+              <option value="winter">winter</option>
+              <option value="spring">spring</option>
+              <option value="summer">summer</option>
+              <option value="fall">fall</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="q15-3" class="block text-xs font-bold text-slate-600 uppercase mb-1">Position 3</label>
+            <select id="q15-3" class="w-full px-2.5 py-1.5 text-sm font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+              <option value="">-- season --</option>
+              <option value="winter">winter</option>
+              <option value="spring">spring</option>
+              <option value="summer">summer</option>
+              <option value="fall">fall</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="q15-4" class="block text-xs font-bold text-slate-600 uppercase mb-1">Position 4</label>
+            <select id="q15-4" class="w-full px-2.5 py-1.5 text-sm font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+              <option value="">-- season --</option>
+              <option value="winter">winter</option>
+              <option value="spring">spring</option>
+              <option value="summer">summer</option>
+              <option value="fall">fall</option>
+            </select>
+          </div>
+        </div>
+        <div id="feedback-q15" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 16 -->
+      <article id="card-q16" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 16 • TEKS 6.9.A</span>
+            <p class="font-semibold text-slate-900 text-base">In Texas, when does the midday Sun appear lowest in the sky?</p>
+          </div>
+          <span id="badge-q16" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q16" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> On the spring equinox</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q16" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> On the summer solstice</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q16" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> On the winter solstice</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q16" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> The Sun reaches the same height every day.</span>
+          </label>
+        </div>
+        <div id="feedback-q16" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 17 -->
+      <article id="card-q17" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 17 • TEKS 6.9.B</span>
+            <p class="font-semibold text-slate-900 text-base">Select the correct choice in each set.</p>
+          </div>
+          <span id="badge-q17" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed">
+          The Sun has much more mass than the Moon, but the Sun has a
+          <select id="q17-1" class="mx-1 px-2.5 py-1 font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+            <option value="">-- select --</option>
+            <option value="greater">greater</option>
+            <option value="smaller">smaller</option>
+          </select>
+          effect on Earth's tides because the Moon is
+          <select id="q17-2" class="mx-1 px-2.5 py-1 font-bold bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+            <option value="">-- select --</option>
+            <option value="closer to">closer to</option>
+            <option value="farther from">farther from</option>
+          </select>
+          Earth.
+        </div>
+        <div id="feedback-q17" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 18 -->
+      <article id="card-q18" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 18 • TEKS 6.9.B</span>
+            <p class="font-semibold text-slate-900 text-base">You want to explore tide pools, which are only uncovered at low tide. Low tide is at <strong>6:00 a.m.</strong>, but you oversleep. About when is the next low tide?</p>
+          </div>
+          <span id="badge-q18" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q18" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> 9:00 a.m.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q18" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> 12:00 p.m. (noon)</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q18" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> 6:00 p.m.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q18" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> 12:00 a.m. (midnight)</span>
+          </label>
+        </div>
+        <div id="feedback-q18" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 19 -->
+      <article id="card-q19" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 19 • TEKS 6.9.A, 6.3.A</span>
+            <p class="font-semibold text-slate-900 text-base">In December, it is winter in Texas but summer in Australia. Which <span class="underline decoration-teal-500 decoration-2">two</span> statements explain why?</p>
+          </div>
+          <span id="badge-q19" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q19" value="A" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> Earth's axis flips direction every six months.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q19" value="B" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> Earth's axis stays tilted in the same direction all year.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q19" value="C" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> Australia is much closer to the Sun than Texas is.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q19" value="D" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> In December, the Southern Hemisphere gets more direct sunlight than the Northern Hemisphere.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" name="q19" value="E" class="mt-1 w-4 h-4 text-emerald-600 rounded border-slate-300" />
+            <span class="text-sm text-slate-800"><strong>E.</strong> Earth rotates more slowly in December.</span>
+          </label>
+        </div>
+        <div id="feedback-q19" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 20 -->
+      <article id="card-q20" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 20 • TEKS 6.8.B</span>
+            <p class="font-semibold text-slate-900 text-base">Falling water at a dam spins a turbine. The spinning turbine turns a generator that powers nearby homes. Which energy transformation happens in the generator?</p>
+          </div>
+          <span id="badge-q20" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q20" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> electrical to mechanical</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q20" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> mechanical to electrical</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q20" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> chemical to electrical</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q20" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> electrical to chemical</span>
+          </label>
+        </div>
+        <div id="feedback-q20" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 21 -->
+      <article id="card-q21" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 21 • TEKS 6.9.B, 6.1.G</span>
+            <p class="font-semibold text-slate-900 text-base">Use the moon phase calendar. The white part of each moon is the lit part. Select the type of tide on each date.</p>
+          </div>
+          <span id="badge-q21" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- Programmatically rendered Moon Phase Calendar SVG -->
+        <div class="my-4 p-3 rounded-xl bg-slate-50 border border-slate-200 overflow-x-auto">
+          <svg id="moon-calendar-svg" viewBox="0 0 700 440" class="w-full max-w-2xl mx-auto h-auto min-w-[480px]" role="img" aria-label="30-day Moon Phase Calendar"></svg>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 text-xs uppercase">
+                <th class="py-2.5 px-4 font-bold">Date</th>
+                <th class="py-2.5 px-4 font-bold text-center">Spring Tide</th>
+                <th class="py-2.5 px-4 font-bold text-center">Neap Tide</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold text-slate-900">8th</td>
+                <td class="py-2.5 px-4 text-center"><input type="radio" name="q21-8" value="Spring" class="w-4 h-4 text-emerald-600 cursor-pointer" aria-label="8th Spring Tide" /></td>
+                <td class="py-2.5 px-4 text-center"><input type="radio" name="q21-8" value="Neap" class="w-4 h-4 text-emerald-600 cursor-pointer" aria-label="8th Neap Tide" /></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold text-slate-900">15th</td>
+                <td class="py-2.5 px-4 text-center"><input type="radio" name="q21-15" value="Spring" class="w-4 h-4 text-emerald-600 cursor-pointer" aria-label="15th Spring Tide" /></td>
+                <td class="py-2.5 px-4 text-center"><input type="radio" name="q21-15" value="Neap" class="w-4 h-4 text-emerald-600 cursor-pointer" aria-label="15th Neap Tide" /></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold text-slate-900">23rd</td>
+                <td class="py-2.5 px-4 text-center"><input type="radio" name="q21-23" value="Spring" class="w-4 h-4 text-emerald-600 cursor-pointer" aria-label="23rd Spring Tide" /></td>
+                <td class="py-2.5 px-4 text-center"><input type="radio" name="q21-23" value="Neap" class="w-4 h-4 text-emerald-600 cursor-pointer" aria-label="23rd Neap Tide" /></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold text-slate-900">30th</td>
+                <td class="py-2.5 px-4 text-center"><input type="radio" name="q21-30" value="Spring" class="w-4 h-4 text-emerald-600 cursor-pointer" aria-label="30th Spring Tide" /></td>
+                <td class="py-2.5 px-4 text-center"><input type="radio" name="q21-30" value="Neap" class="w-4 h-4 text-emerald-600 cursor-pointer" aria-label="30th Neap Tide" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="feedback-q21" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 22 -->
+      <article id="card-q22" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 22 • TEKS 6.9.B</span>
+            <p class="font-semibold text-slate-900 text-base">The graph shows the water level at a beach for 30 days. Around which <span class="underline decoration-teal-500 decoration-2">two</span> dates did spring tides occur?</p>
+          </div>
+          <span id="badge-q22" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- Programmatically rendered 30-Day Tide Graph SVG -->
+        <div class="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <svg id="tide-graph-svg" viewBox="0 0 680 300" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="30-Day Tide Measurements Graph"></svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q22" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> The 1st and the 30th</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q22" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> The 5th and the 20th</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q22" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> The 9th and the 24th</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q22" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> The 12th and the 27th</span>
+          </label>
+        </div>
+        <div id="feedback-q22" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 23 -->
+      <article id="card-q23" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 23 • TEKS 6.8.B</span>
+            <p class="font-semibold text-slate-900 text-base">A gardener plants two rows of lettuce. One row grows in full sun. The other grows under a dark tarp. Both rows get the same water and soil. After 3 weeks, the lettuce in the sun is larger and greener. Which statement best explains the difference?</p>
+          </div>
+          <span id="badge-q23" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q23" value="A" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>A.</strong> The lettuce in the sun transformed more chemical energy into light energy.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q23" value="B" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>B.</strong> The lettuce in the sun transformed more thermal energy into electrical energy.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q23" value="C" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>C.</strong> The lettuce in the sun transformed more light energy into chemical energy.</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+            <input type="radio" name="q23" value="D" class="w-4 h-4 text-emerald-600" />
+            <span class="text-sm text-slate-800"><strong>D.</strong> The lettuce in the sun transformed more light energy into mechanical energy.</span>
+          </label>
+        </div>
+        <div id="feedback-q23" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+
+      <!-- Question 24 (Cart moves to the left with a net force of 3 N -> 6 N right, 9 N left) -->
+      <article id="card-q24" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200 mb-1">Question 24 • TEKS 6.7.B</span>
+            <p class="font-semibold text-slate-900 text-base">Two forces push on a 1-kilogram cart. The arrows show only the directions of the forces, not their amounts. Ignore friction.</p>
+            <p class="text-sm text-slate-700 mt-1"><strong>The cart moves to the left with a net force of 3 N.</strong> Choose <strong>two</strong> of these numbers to label the diagram: <strong>4, 6, 9, 13, 15</strong>.</p>
+          </div>
+          <span id="badge-q24" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- Interactive 1-kg Cart Force Diagram -->
+        <div class="my-4 p-5 rounded-xl bg-slate-50 border border-slate-200">
+          <!-- Direction Guide: Left <-> Right -->
+          <div class="flex items-center justify-center gap-2 mb-4 font-bold text-slate-800 text-sm">
+            <span>Left</span>
+            <svg class="w-20 h-4" viewBox="0 0 80 16">
+              <line x1="10" y1="8" x2="70" y2="8" stroke="#0f172a" stroke-width="2.2" />
+              <polygon points="2,8 12,3 12,13" fill="#0f172a" />
+              <polygon points="78,8 68,3 68,13" fill="#0f172a" />
+            </svg>
+            <span>Right</span>
+          </div>
+
+          <!-- Force Boxes & Cart -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-3">
+            <!-- Left Box (Pushes Right ->) -->
+            <div class="flex flex-col items-center">
+              <div class="flex items-center gap-1.5 mb-2">
+                <select id="q24-left" aria-label="Force pushing right in Newtons" class="px-3 py-2 text-base font-bold bg-white border-2 border-slate-800 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                  <option value="">?</option>
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                  <option value="9">9</option>
+                  <option value="13">13</option>
+                  <option value="15">15</option>
+                </select>
+                <span class="font-bold text-slate-900">N</span>
+              </div>
+              <svg class="w-32 h-5" viewBox="0 0 130 20">
+                <line x1="5" y1="10" x2="115" y2="10" stroke="#0f172a" stroke-width="3" />
+                <polygon points="128,10 112,3 112,17" fill="#0f172a" />
+              </svg>
+            </div>
+
+            <!-- 1-kg Cart -->
+            <div class="flex flex-col items-center">
+              <div class="w-40 h-24 bg-slate-300 border-2 border-slate-800 rounded-md flex items-center justify-center font-bold text-slate-900 text-base shadow-inner">
+                1-kg cart
+              </div>
+              <div class="flex justify-around w-32 -mt-2">
+                <div class="w-7 h-7 rounded-full bg-slate-600 border-2 border-slate-900"></div>
+                <div class="w-7 h-7 rounded-full bg-slate-600 border-2 border-slate-900"></div>
+              </div>
+            </div>
+
+            <!-- Right Box (Pushes Left <-) -->
+            <div class="flex flex-col items-center">
+              <div class="flex items-center gap-1.5 mb-2">
+                <select id="q24-right" aria-label="Force pushing left in Newtons" class="px-3 py-2 text-base font-bold bg-white border-2 border-slate-800 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                  <option value="">?</option>
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                  <option value="9">9</option>
+                  <option value="13">13</option>
+                  <option value="15">15</option>
+                </select>
+                <span class="font-bold text-slate-900">N</span>
+              </div>
+              <svg class="w-32 h-5" viewBox="0 0 130 20">
+                <line x1="15" y1="10" x2="125" y2="10" stroke="#0f172a" stroke-width="3" />
+                <polygon points="2,10 18,3 18,17" fill="#0f172a" />
+              </svg>
+            </div>
+          </div>
+          <div class="h-1 bg-slate-800 rounded-full max-w-lg mx-auto mt-1"></div>
+        </div>
+        <div id="feedback-q24" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- GRADE & DIRECT GOOGLE SHEET SUBMISSION PANEL              -->
+    <!-- ========================================================= -->
+    <section id="submit-section" class="scroll-mt-32 bg-white rounded-2xl border-2 border-emerald-200 p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-900">Ready to Check &amp; Submit to Your Teacher?</h3>
+          <p id="submit-goal-prompt" class="text-sm text-slate-600 mt-1">Click <strong>Check Answers &amp; Grade</strong> to score your work. Once you reach <strong>80% Mastery (On-Level)</strong>, you can submit your verified grade directly to your teacher with one click!</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="gradeStudyGuide()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+            <span>✅ Check Answers &amp; Grade</span>
+          </button>
+          <button type="button" onclick="openResetModal()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- Results & Mastery Gate Drawer (Revealed upon grading) -->
+      <div id="results-panel" class="hidden mt-6 pt-6 border-t border-slate-200 space-y-6">
+        <!-- Score Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <span class="block text-xs font-bold uppercase text-slate-500">Initial / Base Score</span>
+            <span id="base-score-fraction" class="block text-2xl font-extrabold text-slate-900 mt-1">0 / 24</span>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-center">
+            <span class="block text-xs font-bold uppercase text-amber-700">Practice Recovery</span>
+            <span id="bonus-score-display" class="block text-2xl font-extrabold text-amber-900 mt-1">+0 pts</span>
+          </div>
+          <div id="overall-grade-card" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+            <span class="block text-xs font-bold uppercase text-emerald-700">Current Grade</span>
+            <span id="final-score-percent" class="block text-3xl font-extrabold text-emerald-950 mt-0.5">0%</span>
+            <span id="target-goal-subtext" class="block text-[11px] font-semibold text-emerald-700 mt-0.5">Goal: 80% (20/24)</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center flex flex-col justify-center">
+            <span class="block text-xs font-bold uppercase text-slate-500">Mastery Target</span>
+            <span class="block text-sm font-extrabold text-emerald-900 mt-1">80% Required</span>
+            <span id="attempt-counter-display" class="block text-xs text-slate-500 mt-0.5">Attempt #1</span>
+          </div>
+        </div>
+
+        <!-- Mastery Gate Status Banner -->
+        <div id="mastery-gate-banner" class="p-5 rounded-2xl border-2 transition-all"></div>
+
+        <!-- Targeted Follow-Up Practice Section ("Practice What I Missed") -->
+        <div id="remediation-section" class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50/40 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-amber-200 pb-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-xs font-bold uppercase tracking-wider mb-1">Targeted Mastery Practice</span>
+              <h4 class="text-lg font-extrabold text-slate-900">Practice What You Missed</h4>
+              <p id="remediation-subtitle" class="text-xs sm:text-sm text-slate-700 mt-0.5">Answer these fresh questions covering the TEKS topics you missed to earn recovery credit toward your 80% goal!</p>
+            </div>
+            <button type="button" onclick="generateRemediationQuestions(true)" class="shrink-0 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-semibold text-xs shadow-sm transition">
+              🔄 Load More Practice Questions
+            </button>
+          </div>
+
+          <div id="remediation-questions-container" class="space-y-4"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <p class="text-xs text-slate-600 font-medium">Each correct follow-up question recovers <strong>+1 point</strong> toward your grade (up to 24/24).</p>
+            <button type="button" onclick="gradeRemediationQuestions()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm transition">
+              ⭐ Grade Practice Questions &amp; Update Score
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct One-Click Teacher Submission Box (Unlocked at >= 80%) -->
+        <div id="turn-in-container" class="hidden p-6 rounded-2xl bg-emerald-50/80 border-2 border-emerald-400 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-xs font-extrabold uppercase tracking-wider mb-1">Mastery Goal Unlocked (80%+)</span>
+              <h4 class="font-extrabold text-emerald-950 text-lg">Submit Your Verified Results to Your Teacher</h4>
+              <p class="text-xs sm:text-sm text-emerald-900 mt-0.5">Make sure your <strong>Student Name</strong>, <strong>Teacher</strong>, and <strong>Class Period</strong> are selected at the top, then click below.</p>
+            </div>
+            <button type="button" id="google-submit-btn" onclick="submitResultsToGoogleForm()" class="shrink-0 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center gap-2">
+              <span>🚀 Submit Results to Teacher</span>
+            </button>
+          </div>
+
+          <!-- Tamper-Evident Submission Receipt (Shown immediately after submitting) -->
+          <div id="submission-receipt" class="hidden mt-4 p-5 rounded-2xl bg-white border-2 border-emerald-500 shadow-sm animate-pop-in">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-xl font-bold">
+                ✓
+              </div>
+              <div class="flex-1 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h5 class="text-base sm:text-lg font-extrabold text-emerald-900">Submitted to Teacher!</h5>
+                  <span id="receipt-code" class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-mono text-xs font-bold tracking-wider">CODE: #0000</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700">Your score has been recorded directly in your teacher's gradebook. No printing or copying needed!</p>
+                <div id="receipt-details" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs text-slate-800"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400">
+    6th Grade Science Fall Exam Study Guide (On-Level • 80% Mastery) • Progress saves automatically in your browser
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC: SVG RENDERING, GRADING & GOOGLE SUBMIT  -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION & GOOGLE FORM INTEGRATION (ON-LEVEL: EICHENBERGER, GOURLEY, LIEFER)
+    // =========================================================================
+    const COURSE_LEVEL = 'On-Level';
+    const REQUIRED_GOAL = 80;
+    const STORAGE_KEY = 'sci6_fall_study_guide_onlevel_80_v7';
+    const ALLOWED_TEACHERS = ['Eichenberger', 'Gourley', 'Liefer'];
+
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeLSsCr4qe1VAYMgb9Lz2rHA9FdB0W3kq9qO4XD8IAyFx_Clg/formResponse';
+    const ENTRY_IDS = {
+      teacher: 'entry.113313324',
+      courseLevel: 'entry.879261298',
+      period: 'entry.1918552130',
+      studentName: 'entry.1665160015',
+      initialScore: 'entry.1883213272',
+      finalScore: 'entry.735870339',
+      masteryStatus: 'entry.966547095',
+      missedSummary: 'entry.1575947704'
+    };
+
+    // Check if ?teacher=Eichenberger, ?teacher=Gourley, or ?teacher=Liefer is passed in URL and lock dropdown
+    function applyTeacherUrlParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const teacherParam = params.get('teacher');
+        if (teacherParam && teacherParam.trim().length > 0) {
+          const normalized = teacherParam.trim().toLowerCase();
+          const matchedTeacher = ALLOWED_TEACHERS.find((t) => t.toLowerCase() === normalized);
+          if (matchedTeacher) {
+            const teacherSelect = document.getElementById('teacher-name');
+            const lockedPill = document.getElementById('teacher-locked-pill');
+            teacherSelect.value = matchedTeacher;
+            teacherSelect.disabled = true;
+            teacherSelect.classList.remove('bg-slate-50');
+            teacherSelect.classList.add('bg-emerald-50/70', 'text-emerald-950', 'font-bold', 'border-emerald-300', 'cursor-not-allowed');
+            lockedPill.classList.remove('hidden');
+          }
+        }
+      } catch (e) {
+        // Ignore URL parsing errors
+      }
+    }
+
+    function toggleNotes(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const isHidden = el.classList.toggle('hidden');
+      btn.innerHTML = isHidden ? '<span>📖 Show Study Notes</span>' : '<span>📖 Hide Study Notes</span>';
+    }
+
+    let toastTimeout;
+    function showToast(msg, icon = '✅') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      box.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+        box.classList.remove('translate-y-0', 'opacity-100');
+      }, 4200);
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // RENDER QUESTION 21 MOON PHASE CALENDAR SVG
+    // =========================================================================
+    function renderMoonCalendar() {
+      const svg = document.getElementById('moon-calendar-svg');
+      if (!svg) return;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const cols = 7;
+      const rows = 5;
+      const cellW = 96;
+      const cellH = 82;
+      const startX = 14;
+      const startY = 14;
+
+      // Day 8 = New Moon (0.00), Day 15 = First Quarter (0.50 right lit), Day 23 = Full Moon (1.00), Day 30 = Third Quarter (0.50 left lit)
+      const lightFractions = [
+        0.96, 0.90, 0.80, 0.65, 0.50, 0.30, 0.12,
+        0.00, 0.04, 0.12, 0.22, 0.32, 0.40, 0.45,
+        0.50, 0.62, 0.74, 0.84, 0.92, 0.97, 0.99,
+        0.99, 1.00, 0.98, 0.92, 0.84, 0.74, 0.64,
+        0.56, 0.50
+      ];
+
+      function ordinal(n) {
+        const s = ['th', 'st', 'nd', 'rd'];
+        const v = n % 100;
+        return n + (s[(v - 20) % 10] || s[v] || s[0]);
+      }
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          const x = startX + c * cellW;
+          const y = startY + r * cellH;
+
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', x);
+          rect.setAttribute('y', y);
+          rect.setAttribute('width', cellW);
+          rect.setAttribute('height', cellH);
+          rect.setAttribute('fill', idx < 30 ? '#ffffff' : '#f1f5f9');
+          rect.setAttribute('stroke', '#334155');
+          rect.setAttribute('stroke-width', '1.5');
+          svg.appendChild(rect);
+
+          if (idx < 30) {
+            const dayNum = idx + 1;
+            const txt = document.createElementNS(ns, 'text');
+            txt.setAttribute('x', x + 7);
+            txt.setAttribute('y', y + 17);
+            txt.setAttribute('font-family', 'Inter, sans-serif');
+            txt.setAttribute('font-size', '12');
+            txt.setAttribute('font-weight', '600');
+            txt.setAttribute('fill', '#0f172a');
+            txt.textContent = ordinal(dayNum);
+            svg.appendChild(txt);
+
+            const cx = x + cellW / 2;
+            const cy = y + 48;
+            const rad = 20;
+            const f = lightFractions[idx];
+            // Days 9..22 are waxing (right side lit); Days 1..7 and 24..30 are waning (left side lit)
+            const isWaxing = dayNum >= 9 && dayNum <= 22;
+
+            const darkBase = document.createElementNS(ns, 'circle');
+            darkBase.setAttribute('cx', cx);
+            darkBase.setAttribute('cy', cy);
+            darkBase.setAttribute('r', rad);
+            darkBase.setAttribute('fill', '#1e293b');
+            darkBase.setAttribute('stroke', '#0f172a');
+            darkBase.setAttribute('stroke-width', '1.5');
+            svg.appendChild(darkBase);
+
+            if (f >= 0.99) {
+              const fullLight = document.createElementNS(ns, 'circle');
+              fullLight.setAttribute('cx', cx);
+              fullLight.setAttribute('cy', cy);
+              fullLight.setAttribute('r', rad - 0.5);
+              fullLight.setAttribute('fill', '#ffffff');
+              svg.appendChild(fullLight);
+            } else if (f > 0.01) {
+              const rx = Math.abs(2 * f - 1) * rad;
+              let pathD = '';
+              if (isWaxing) {
+                const sweep = f < 0.5 ? 0 : 1;
+                pathD = `M ${cx} ${cy - rad} A ${rad} ${rad} 0 0 1 ${cx} ${cy + rad} A ${rx} ${rad} 0 0 ${sweep} ${cx} ${cy - rad} Z`;
+              } else {
+                const sweep = f < 0.5 ? 1 : 0;
+                pathD = `M ${cx} ${cy - rad} A ${rad} ${rad} 0 0 0 ${cx} ${cy + rad} A ${rx} ${rad} 0 0 ${sweep} ${cx} ${cy - rad} Z`;
+              }
+              const litPath = document.createElementNS(ns, 'path');
+              litPath.setAttribute('d', pathD);
+              litPath.setAttribute('fill', '#ffffff');
+              svg.appendChild(litPath);
+            }
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // RENDER QUESTION 22 30-DAY TIDE GRAPH SVG
+    // =========================================================================
+    function renderTideGraph() {
+      const svg = document.getElementById('tide-graph-svg');
+      if (!svg) return;
+      const ns = 'http://www.w3.org/2000/svg';
+
+      const padL = 75;
+      const padR = 25;
+      const padT = 36;
+      const padB = 52;
+      const w = 680 - padL - padR;
+      const h = 300 - padT - padB;
+
+      const title = document.createElementNS(ns, 'text');
+      title.setAttribute('x', padL + w / 2);
+      title.setAttribute('y', 22);
+      title.setAttribute('font-family', 'Inter, sans-serif');
+      title.setAttribute('font-size', '14');
+      title.setAttribute('font-weight', '700');
+      title.setAttribute('fill', '#0f172a');
+      title.setAttribute('text-anchor', 'middle');
+      title.textContent = '30-Day Tide Measurements';
+      svg.appendChild(title);
+
+      const yLevels = [-0.5, 0.0, 0.5, 1.0, 1.5, 2.0];
+      yLevels.forEach((val) => {
+        const y = padT + h - ((val + 0.5) / 2.5) * h;
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', padL);
+        line.setAttribute('y1', y);
+        line.setAttribute('x2', padL + w);
+        line.setAttribute('y2', y);
+        line.setAttribute('stroke', val === 0 ? '#64748b' : '#cbd5e1');
+        line.setAttribute('stroke-width', val === 0 ? '1.5' : '1');
+        svg.appendChild(line);
+
+        const lbl = document.createElementNS(ns, 'text');
+        lbl.setAttribute('x', padL - 8);
+        lbl.setAttribute('y', y + 4);
+        lbl.setAttribute('font-family', 'Inter, sans-serif');
+        lbl.setAttribute('font-size', '11');
+        lbl.setAttribute('fill', '#334155');
+        lbl.setAttribute('text-anchor', 'end');
+        lbl.textContent = val.toFixed(1);
+        svg.appendChild(lbl);
+      });
+
+      const yAxisTitle = document.createElementNS(ns, 'text');
+      yAxisTitle.setAttribute('x', 18);
+      yAxisTitle.setAttribute('y', padT + h / 2);
+      yAxisTitle.setAttribute('font-family', 'Inter, sans-serif');
+      yAxisTitle.setAttribute('font-size', '12');
+      yAxisTitle.setAttribute('font-weight', '700');
+      yAxisTitle.setAttribute('fill', '#0f172a');
+      yAxisTitle.setAttribute('text-anchor', 'middle');
+      yAxisTitle.setAttribute('transform', `rotate(-90 18 ${padT + h / 2})`);
+      yAxisTitle.textContent = 'Water Level (meters)';
+      svg.appendChild(yAxisTitle);
+
+      for (let d = 1; d <= 30; d++) {
+        const x = padL + ((d - 0.5) / 30) * w;
+        const vline = document.createElementNS(ns, 'line');
+        vline.setAttribute('x1', x);
+        vline.setAttribute('y1', padT);
+        vline.setAttribute('x2', x);
+        vline.setAttribute('y2', padT + h);
+        vline.setAttribute('stroke', '#e2e8f0');
+        vline.setAttribute('stroke-width', '1');
+        svg.appendChild(vline);
+
+        const xlbl = document.createElementNS(ns, 'text');
+        xlbl.setAttribute('x', x);
+        xlbl.setAttribute('y', padT + h + 16);
+        xlbl.setAttribute('font-family', 'Inter, sans-serif');
+        xlbl.setAttribute('font-size', '10');
+        xlbl.setAttribute('fill', '#334155');
+        xlbl.setAttribute('text-anchor', 'middle');
+        xlbl.textContent = d;
+        svg.appendChild(xlbl);
+      }
+
+      const xAxisTitle = document.createElementNS(ns, 'text');
+      xAxisTitle.setAttribute('x', padL + w / 2);
+      xAxisTitle.setAttribute('y', padT + h + 38);
+      xAxisTitle.setAttribute('font-family', 'Inter, sans-serif');
+      xAxisTitle.setAttribute('font-size', '12');
+      xAxisTitle.setAttribute('font-weight', '700');
+      xAxisTitle.setAttribute('fill', '#0f172a');
+      xAxisTitle.setAttribute('text-anchor', 'middle');
+      xAxisTitle.textContent = 'Day';
+      svg.appendChild(xAxisTitle);
+
+      // Wave peaking around Day 5 and Day 20 (Spring tides), and pinching around Day 12.5 and Day 27.5 (Neap tides)
+      let pts = [];
+      const steps = 360;
+      for (let i = 0; i <= steps; i++) {
+        const day = (i / steps) * 30;
+        const envelope = 0.55 + 0.45 * Math.cos(((day - 5) / 15) * 2 * Math.PI);
+        const carrier = Math.cos(day * 2 * 2 * Math.PI);
+        const level = 0.8 + (0.45 + 0.65 * envelope) * carrier;
+        const x = padL + (day / 30) * w;
+        const y = padT + h - ((level + 0.5) / 2.5) * h;
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+
+      const polyline = document.createElementNS(ns, 'polyline');
+      polyline.setAttribute('points', pts.join(' '));
+      polyline.setAttribute('fill', 'none');
+      polyline.setAttribute('stroke', '#1d4ed8');
+      polyline.setAttribute('stroke-width', '1.8');
+      svg.appendChild(polyline);
+
+      const frame = document.createElementNS(ns, 'rect');
+      frame.setAttribute('x', padL);
+      frame.setAttribute('y', padT);
+      frame.setAttribute('width', w);
+      frame.setAttribute('height', h);
+      frame.setAttribute('fill', 'none');
+      frame.setAttribute('stroke', '#334155');
+      frame.setAttribute('stroke-width', '1.5');
+      svg.appendChild(frame);
+    }
+
+    // =========================================================================
+    // ANSWER KEY & EXPLANATIONS (ALL 24 QUESTIONS VERIFIED)
+    // =========================================================================
+    const QUESTION_CONFIG = {
+      q1: {
+        teks: '6.7.A',
+        topic: 'Types of Forces (Friction)',
+        check: () => {
+          const vals = getChecked('q1');
+          return arraysEqual(vals, ['A', 'B', 'C']);
+        },
+        answered: () => getChecked('q1').length > 0,
+        explanation: 'Correct Answers: A, B, and C — Friction resists motion between touching surfaces (sled on gravel, match on box) and includes air resistance on a parachute. An apple hanging still involves gravity and tension, not friction.'
+      },
+      q2: {
+        teks: '6.7.A',
+        topic: 'Gravity & Normal Force',
+        check: () => {
+          const vals = getChecked('q2');
+          return arraysEqual(vals, ['B', 'D']);
+        },
+        answered: () => getChecked('q2').length > 0,
+        explanation: 'Correct Answers: B and D — Gravity pulls down on the book, and the desk pushes upward with an equal normal force perpendicular to the surface.'
+      },
+      q3: {
+        teks: '6.7.B',
+        topic: 'Calculating Net Force',
+        check: () => {
+          const a = parseFloat(document.getElementById('q3a-val').value);
+          const b = parseFloat(document.getElementById('q3b-val').value);
+          const dir = document.getElementById('q3b-dir').value;
+          return a === 155 && b === 25 && dir === 'left';
+        },
+        answered: () => document.getElementById('q3a-val').value !== '' || document.getElementById('q3b-val').value !== '' || document.getElementById('q3b-dir').value !== '',
+        explanation: 'Correct Answers: Part A = 155 N (same direction: 65 + 90 = 155 N right). Part B = 25 N to the left (opposite directions: 90 - 65 = 25 N in the direction of the stronger force).'
+      },
+      q4: {
+        teks: '6.7.B',
+        topic: 'Balanced vs. Unbalanced Forces',
+        check: () => getRadio('q4') === 'D',
+        answered: () => getRadio('q4') !== '',
+        explanation: 'Correct Answer: D — Because the hanging lamp does not move, the upward pull of the cord and downward pull of gravity are balanced (net force = 0 N).'
+      },
+      q5: {
+        teks: '6.7.C',
+        topic: "Newton's Third Law (Action-Reaction Pairs)",
+        check: () => getRadio('q5a') === 'B' && getRadio('q5b') === 'C',
+        answered: () => getRadio('q5a') !== '' || getRadio('q5b') !== '',
+        explanation: "Correct Answers: Part A = B (south); Part B = C — By Newton's Third Law, when the boy pushes backward (south) on the canoe to jump north, the canoe moves south."
+      },
+      q6: {
+        teks: '6.7.C',
+        topic: "Newton's Third Law (Equal & Opposite Forces)",
+        check: () => getRadio('q6') === 'A',
+        answered: () => getRadio('q6') !== '',
+        explanation: "Correct Answer: A — Newton's Third Law states that the wall pushes back on the swimmer at the exact same time with an equal force of 300 N in the opposite direction."
+      },
+      q7: {
+        teks: '6.8.A',
+        topic: 'Kinetic vs. Gravitational Potential Energy',
+        check: () => document.getElementById('q7-1').value === 'mass and speed' && document.getElementById('q7-2').value === 'mass and height',
+        answered: () => document.getElementById('q7-1').value !== '' || document.getElementById('q7-2').value !== '',
+        explanation: 'Correct Answers: (1) mass and speed; (2) mass and height.'
+      },
+      q8: {
+        teks: '6.8.A',
+        topic: 'Elastic Potential to Kinetic Energy',
+        check: () => arraysEqual(getChecked('q8'), ['B', 'D']),
+        answered: () => getChecked('q8').length > 0,
+        explanation: 'Correct Answers: B and D — Stretching the rubber band farther stores more elastic potential energy before release, which transforms into more kinetic energy of the ball just after release.'
+      },
+      q9: {
+        teks: '6.8.B',
+        topic: 'Energy Conservation & Efficiency',
+        check: () => getRadio('q9') === 'B',
+        answered: () => getRadio('q9') !== '',
+        explanation: 'Correct Answer: B — Car 2 stays cool because less electrical energy is wasted as thermal energy (heat), leaving more energy to keep the car moving.'
+      },
+      q10: {
+        teks: '6.8.B',
+        topic: 'Energy Transformations in Circuits',
+        check: () => getRadio('q10') === 'D',
+        answered: () => getRadio('q10') !== '',
+        explanation: 'Correct Answer: D — A battery stores chemical energy, which transforms into electrical energy in the wires and then sound energy in the buzzer.'
+      },
+      q11: {
+        teks: '6.8.C',
+        topic: 'Properties of Transverse & Longitudinal Waves',
+        check: () => arraysEqual(getChecked('q11'), ['A', 'E']),
+        answered: () => getChecked('q11').length > 0,
+        explanation: 'Correct Answers: A and E — Both transverse and longitudinal waves transfer energy and have measurable wavelength and frequency.'
+      },
+      q12: {
+        teks: '6.8.C',
+        topic: 'Transverse vs. Longitudinal Wave Motion',
+        check: () => getRadio('q12') === 'C',
+        answered: () => getRadio('q12') !== '',
+        explanation: 'Correct Answer: C — When particles move up and down (perpendicular) while the wave travels horizontally to the right, it is a transverse wave.'
+      },
+      q13: {
+        teks: '6.9.A',
+        topic: 'Direct Sunlight & Earth’s Tilt',
+        check: () => document.getElementById('q13-loc').value === 'B' && document.getElementById('q13-hemi').value === 'Northern' && document.getElementById('q13-dir').value === 'toward',
+        answered: () => document.getElementById('q13-loc').value !== '' || document.getElementById('q13-hemi').value !== '' || document.getElementById('q13-dir').value !== '',
+        explanation: 'Correct Answers: Location B; Northern Hemisphere; toward — The North Pole tilts toward the Sun, so the Northern Hemisphere receives the most direct sunlight at Location B.'
+      },
+      q14: {
+        teks: '6.9.A',
+        topic: 'Causes of Earth’s Seasons',
+        check: () => arraysEqual(getChecked('q14'), ['B', 'D']),
+        answered: () => getChecked('q14').length > 0,
+        explanation: 'Correct Answers: B and D — Earth’s seasons are caused by the tilt of Earth’s axis combined with Earth’s revolution around the Sun.'
+      },
+      q15: {
+        teks: '6.9.A',
+        topic: 'Seasonal Orbit Positions',
+        check: () => (
+          document.getElementById('q15-1').value === 'winter' &&
+          document.getElementById('q15-2').value === 'spring' &&
+          document.getElementById('q15-3').value === 'summer' &&
+          document.getElementById('q15-4').value === 'fall'
+        ),
+        answered: () => ['q15-1', 'q15-2', 'q15-3', 'q15-4'].some((id) => document.getElementById(id).value !== ''),
+        explanation: 'Correct Answers: Position 1 = winter (North Pole tilted away from Sun); Position 2 = spring; Position 3 = summer (North Pole tilted toward Sun); Position 4 = fall.'
+      },
+      q16: {
+        teks: '6.9.A',
+        topic: 'Solstices & Sun Angle',
+        check: () => getRadio('q16') === 'C',
+        answered: () => getRadio('q16') !== '',
+        explanation: 'Correct Answer: C — On the winter solstice, the Northern Hemisphere is tilted farthest away from the Sun, so the midday Sun is lowest in the sky.'
+      },
+      q17: {
+        teks: '6.9.B',
+        topic: 'Gravity & Tidal Influence',
+        check: () => document.getElementById('q17-1').value === 'smaller' && document.getElementById('q17-2').value === 'closer to',
+        answered: () => document.getElementById('q17-1').value !== '' || document.getElementById('q17-2').value !== '',
+        explanation: 'Correct Answers: smaller; closer to — Even though the Sun is much more massive, the Moon is much closer to Earth and therefore exerts a stronger tidal pull.'
+      },
+      q18: {
+        teks: '6.9.B',
+        topic: 'Daily Tidal Cycle Timing',
+        check: () => getRadio('q18') === 'C',
+        answered: () => getRadio('q18') !== '',
+        explanation: 'Correct Answer: C (6:00 p.m.) — Most coastlines experience two high tides and two low tides every 24 hours, so low tides occur about 12 hours apart.'
+      },
+      q19: {
+        teks: '6.9.A',
+        topic: 'Opposite Seasons in Hemispheres',
+        check: () => arraysEqual(getChecked('q19'), ['B', 'D']),
+        answered: () => getChecked('q19').length > 0,
+        explanation: 'Correct Answers: B and D — Earth’s axis stays tilted in the same direction all year, so in December the Southern Hemisphere tilts toward the Sun and gets more direct sunlight.'
+      },
+      q20: {
+        teks: '6.8.B',
+        topic: 'Hydroelectric Energy Transformations',
+        check: () => getRadio('q20') === 'B',
+        answered: () => getRadio('q20') !== '',
+        explanation: 'Correct Answer: B — A spinning turbine has mechanical energy, which the generator transforms into electrical energy.'
+      },
+      q21: {
+        teks: '6.9.B',
+        topic: 'Moon Phases & Spring/Neap Tides',
+        check: () => (
+          getRadio('q21-8') === 'Spring' &&
+          getRadio('q21-15') === 'Neap' &&
+          getRadio('q21-23') === 'Spring' &&
+          getRadio('q21-30') === 'Neap'
+        ),
+        answered: () => ['q21-8', 'q21-15', 'q21-23', 'q21-30'].some((n) => getRadio(n) !== ''),
+        explanation: 'Correct Answers: 8th (New Moon) = Spring Tide; 15th (First Quarter) = Neap Tide; 23rd (Full Moon) = Spring Tide; 30th (Last Quarter) = Neap Tide.'
+      },
+      q22: {
+        teks: '6.9.B',
+        topic: 'Reading Tidal Range Graphs',
+        check: () => getRadio('q22') === 'B',
+        answered: () => getRadio('q22') !== '',
+        explanation: 'Correct Answer: B (The 5th and the 20th) — Spring tides have the greatest tidal range (highest high tides and lowest low tides), which peak around days 5 and 20.'
+      },
+      q23: {
+        teks: '6.8.B',
+        topic: 'Photosynthesis Energy Transformation',
+        check: () => getRadio('q23') === 'C',
+        answered: () => getRadio('q23') !== '',
+        explanation: 'Correct Answer: C — Through photosynthesis, plants transform light energy from the Sun into chemical energy stored as food for growth.'
+      },
+      q24: {
+        teks: '6.7.B',
+        topic: 'Net Force Diagram Modeling',
+        check: () => document.getElementById('q24-left').value === '6' && document.getElementById('q24-right').value === '9',
+        answered: () => document.getElementById('q24-left').value !== '' || document.getElementById('q24-right').value !== '',
+        explanation: 'Correct Answers: Left box (pushing right) = 6 N; Right box (pushing left) = 9 N — Since 9 N left minus 6 N right = 3 N to the left.'
+      }
+    };
+
+    // =========================================================================
+    // TARGETED FOLLOW-UP PRACTICE QUESTION BANK (BY TEKS)
+    // =========================================================================
+    const REMEDIATION_BANK = {
+      '6.7.A': [
+        {
+          id: 'rem-67a-1',
+          teks: '6.7.A',
+          prompt: 'A soccer ball rolled across thick grass slows down and stops. Which force opposes the ball’s motion against the grass?',
+          options: ['A. Gravity', 'B. Friction', 'C. Magnetism', 'D. Normal force'],
+          ans: 'B',
+          explain: 'Friction between the ball and the blades of grass resists motion and slows the ball down.'
+        },
+        {
+          id: 'rem-67a-2',
+          teks: '6.7.A',
+          prompt: 'A coffee mug sits motionless on a kitchen counter. Which force acts upward at a right angle to the counter to support the mug?',
+          options: ['A. Normal force', 'B. Magnetism', 'C. Air resistance', 'D. Applied force'],
+          ans: 'A',
+          explain: 'The normal force is the upward support push of a surface perpendicular to the object.'
+        },
+        {
+          id: 'rem-67a-3',
+          teks: '6.7.A',
+          prompt: 'Which of the following is an example of fluid friction (air resistance)?',
+          options: ['A. A magnet sticking to a refrigerator', 'B. A leaf fluttering slowly down through the air', 'C. A rock resting at the bottom of a pond', 'D. Earth pulling on the Moon'],
+          ans: 'B',
+          explain: 'Air pushing against a falling leaf is air resistance, which is a form of friction.'
+        }
+      ],
+      '6.7.B': [
+        {
+          id: 'rem-67b-1',
+          teks: '6.7.B',
+          prompt: 'Two dogs pull on a rope in opposite directions. Dog A pulls left with 45 N, and Dog B pulls right with 60 N. What is the net force on the rope?',
+          options: ['A. 105 N to the right', 'B. 15 N to the left', 'C. 15 N to the right', 'D. 0 N (balanced)'],
+          ans: 'C',
+          explain: 'Opposite directions subtract: 60 N - 45 N = 15 N in the direction of the stronger force (right).'
+        },
+        {
+          id: 'rem-67b-2',
+          teks: '6.7.B',
+          prompt: 'A box on the floor has a net force of 0 N acting on it. Which statement must be true?',
+          options: ['A. The forces on the box are balanced, so its motion does not change.', 'B. The box is speeding up to the right.', 'C. Gravity has stopped pulling on the box.', 'D. The forces on the box are unbalanced.'],
+          ans: 'A',
+          explain: 'A net force of 0 N means forces are balanced and the object’s motion stays the same.'
+        },
+        {
+          id: 'rem-67b-3',
+          teks: '6.7.B',
+          prompt: 'Two friends push a stalled go-kart in the same direction (east), one with 40 N and the other with 55 N. What is the net force?',
+          options: ['A. 15 N east', 'B. 15 N west', 'C. 95 N east', 'D. 95 N west'],
+          ans: 'C',
+          explain: 'Forces in the same direction add together: 40 N + 55 N = 95 N east.'
+        }
+      ],
+      '6.7.C': [
+        {
+          id: 'rem-67c-1',
+          teks: '6.7.C',
+          prompt: 'A rocket pushes exhaust gases downward with a force of 5,000 N. According to Newton’s Third Law, how do the gases affect the rocket?',
+          options: ['A. They push the rocket upward with 5,000 N at the same time.', 'B. They push the rocket downward with 5,000 N.', 'C. They pull the rocket upward with 2,500 N.', 'D. They exert no force on the rocket in space.'],
+          ans: 'A',
+          explain: 'Action-reaction force pairs are equal in size (5,000 N) and opposite in direction (upward).'
+        },
+        {
+          id: 'rem-67c-2',
+          teks: '6.7.C',
+          prompt: 'A student on roller skates pushes forward against a wall. Which direction does the student move, and why?',
+          options: ['A. Forward, because the wall pulls the student', 'B. Backward, because the wall pushes back on the student in the opposite direction', 'C. Nowhere, because walls cannot exert forces', 'D. Sideways, because gravity balances the push'],
+          ans: 'B',
+          explain: 'When the student pushes forward on the wall, the wall pushes backward on the student with equal force.'
+        }
+      ],
+      '6.8.A': [
+        {
+          id: 'rem-68a-1',
+          teks: '6.8.A',
+          prompt: 'Two identical boulders sit on a cliff. Boulder X is 10 meters high, and Boulder Y is 25 meters high. Which has more gravitational potential energy and why?',
+          options: ['A. Boulder X, because it is closer to the ground', 'B. Boulder Y, because gravitational potential energy increases with height', 'C. Both have the same energy because their masses are equal', 'D. Boulder Y, because it is moving faster'],
+          ans: 'B',
+          explain: 'Gravitational potential energy depends on mass and height; greater height means more stored GPE.'
+        },
+        {
+          id: 'rem-68a-2',
+          teks: '6.8.A',
+          prompt: 'When you press down on a pogo stick spring before jumping, what type of energy increases in the spring?',
+          options: ['A. Chemical potential energy', 'B. Elastic potential energy', 'C. Light energy', 'D. Sound energy'],
+          ans: 'B',
+          explain: 'Squeezing or stretching a spring stores elastic potential energy.'
+        }
+      ],
+      '6.8.B': [
+        {
+          id: 'rem-68b-1',
+          teks: '6.8.B',
+          prompt: 'When you eat an apple and then go for a run, what energy transformation takes place in your body?',
+          options: ['A. Light energy → electrical energy', 'B. Chemical energy → mechanical (kinetic) and thermal energy', 'C. Electrical energy → chemical energy', 'D. Sound energy → nuclear energy'],
+          ans: 'B',
+          explain: 'Food stores chemical potential energy, which your muscles transform into mechanical motion and body heat.'
+        },
+        {
+          id: 'rem-68b-2',
+          teks: '6.8.B',
+          prompt: 'A solar-powered calculator uses sunlight to display numbers on its screen. Which energy transformation happens inside the solar cell?',
+          options: ['A. Light energy → electrical energy', 'B. Chemical energy → sound energy', 'C. Mechanical energy → light energy', 'D. Thermal energy → chemical energy'],
+          ans: 'A',
+          explain: 'Solar panels convert light energy directly into electrical energy.'
+        },
+        {
+          id: 'rem-68b-3',
+          teks: '6.8.B',
+          prompt: 'An LED light bulb stays much cooler than an old incandescent bulb while producing the same brightness. Why does the LED save electricity?',
+          options: ['A. It creates new energy out of nothing.', 'B. Less electrical energy is transformed into wasted thermal energy (heat).', 'C. It transforms heat into chemical energy.', 'D. It stops electrical current from flowing.'],
+          ans: 'B',
+          explain: 'Higher efficiency means less electrical energy is lost as thermal energy.'
+        }
+      ],
+      '6.8.C': [
+        {
+          id: 'rem-68c-1',
+          teks: '6.8.C',
+          prompt: 'Sound travels through the air as air particles vibrate back and forth parallel to the direction the wave moves. What type of wave is sound?',
+          options: ['A. Transverse wave', 'B. Longitudinal wave', 'C. Electromagnetic wave', 'D. Light wave'],
+          ans: 'B',
+          explain: 'Sound is a longitudinal wave with compressions and rarefactions where particles move parallel to wave travel.'
+        },
+        {
+          id: 'rem-68c-2',
+          teks: '6.8.C',
+          prompt: 'Which property is shared by ALL waves, whether transverse or longitudinal?',
+          options: ['A. They all require a solid medium to travel.', 'B. They all have crests and troughs.', 'C. They all transfer energy without transferring matter permanently.', 'D. They all travel through outer space.'],
+          ans: 'C',
+          explain: 'Every wave transfers energy from one place to another and has wavelength, frequency, and period.'
+        }
+      ],
+      '6.9.A': [
+        {
+          id: 'rem-69a-1',
+          teks: '6.9.A',
+          prompt: 'Why is July warmer than January in Texas?',
+          options: ['A. Earth is much closer to the Sun in July.', 'B. The Northern Hemisphere is tilted toward the Sun in July and receives more direct sunlight.', 'C. The Sun burns hotter during July.', 'D. Earth stops rotating on its axis in July.'],
+          ans: 'B',
+          explain: 'Seasons are caused by Earth’s axial tilt and revolution—when tilted toward the Sun, a hemisphere receives more direct solar rays.'
+        },
+        {
+          id: 'rem-69a-2',
+          teks: '6.9.A',
+          prompt: 'During an equinox (first day of spring or fall), how is Earth’s axis tilted relative to the Sun?',
+          options: ['A. The North Pole points directly at the Sun.', 'B. The South Pole points directly at the Sun.', 'C. Neither hemisphere is tilted toward or away from the Sun.', 'D. Earth’s tilt becomes 0 degrees.'],
+          ans: 'C',
+          explain: 'At an equinox, neither hemisphere tilts toward the Sun, giving roughly equal daylight and darkness worldwide.'
+        },
+        {
+          id: 'rem-69a-3',
+          teks: '6.9.A',
+          prompt: 'If students in Texas are celebrating the first day of summer in June, what season is starting in Argentina (Southern Hemisphere)?',
+          options: ['A. Summer', 'B. Spring', 'C. Winter', 'D. Fall'],
+          ans: 'C',
+          explain: 'The Northern and Southern Hemispheres always experience opposite seasons.'
+        }
+      ],
+      '6.9.B': [
+        {
+          id: 'rem-69b-1',
+          teks: '6.9.B',
+          prompt: 'Which moon phases produce a spring tide with the largest difference between high and low water levels?',
+          options: ['A. First quarter and third quarter', 'B. New moon and full moon', 'C. Waxing crescent and waning gibbous', 'D. First quarter only'],
+          ans: 'B',
+          explain: 'During new and full moons, the Sun, Earth, and Moon align in a straight line, combining their gravitational pulls for a spring tide.'
+        },
+        {
+          id: 'rem-69b-2',
+          teks: '6.9.B',
+          prompt: 'If high tide at Galveston Beach occurs at 8:00 a.m., approximately when will the next LOW tide occur?',
+          options: ['A. 10:00 a.m.', 'B. 2:00 p.m.', 'C. 8:00 p.m.', 'D. 8:00 a.m. the next day'],
+          ans: 'B',
+          explain: 'High tide to low tide takes about 6 hours (8:00 a.m. + 6 hours = 2:00 p.m.).'
+        },
+        {
+          id: 'rem-69b-3',
+          teks: '6.9.B',
+          prompt: 'When the Sun, Earth, and Moon form a 90-degree right angle (first or last quarter moon), what kind of tide occurs?',
+          options: ['A. Spring tide with extra-high water', 'B. Neap tide with the smallest tidal range', 'C. Tsunami tide', 'D. No tides at all'],
+          ans: 'B',
+          explain: 'A right-angle alignment partially cancels tidal bulges, creating a neap tide with the smallest tidal range.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT & HELPERS
+    // =========================================================================
+    let appState = {
+      baseScore: 0,
+      bonusPoints: 0,
+      attempts: 0,
+      missedQuestions: [],
+      missedTeks: [],
+      activeRemediation: [],
+      remediationResults: {},
+      hasSubmittedToGoogle: false
+    };
+
+    function getRadio(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : '';
+    }
+
+    function getChecked(name) {
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value).sort();
+    }
+
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      const sa = [...a].sort();
+      const sb = [...b].sort();
+      return sa.every((val, idx) => val === sb[idx]);
+    }
+
+    function updateProgress() {
+      const keys = Object.keys(QUESTION_CONFIG);
+      let answeredCount = 0;
+      keys.forEach((k) => {
+        if (QUESTION_CONFIG[k].answered()) answeredCount++;
+      });
+
+      const pct = Math.round((answeredCount / keys.length) * 100);
+      document.getElementById('progress-text').textContent = `${answeredCount} / ${keys.length} Answered`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      saveToLocalStorage();
+    }
+
+    // =========================================================================
+    // GRADING ENGINE
+    // =========================================================================
+    function gradeStudyGuide() {
+      const keys = Object.keys(QUESTION_CONFIG);
+      let correctCount = 0;
+      const missedQList = [];
+      const missedTeksSet = new Set();
+
+      keys.forEach((qKey, idx) => {
+        const qNum = idx + 1;
+        const cfg = QUESTION_CONFIG[qKey];
+        const isCorrect = cfg.check();
+        const card = document.getElementById(`card-${qKey}`);
+        const badge = document.getElementById(`badge-${qKey}`);
+        const feedback = document.getElementById(`feedback-${qKey}`);
+
+        badge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+        feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+        card.classList.remove('border-slate-200', 'border-emerald-400', 'border-rose-300');
+
+        if (isCorrect) {
+          correctCount++;
+          card.classList.add('border-emerald-400');
+          badge.classList.add('bg-emerald-100', 'text-emerald-800');
+          badge.textContent = '✓ Correct';
+          feedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+          feedback.textContent = cfg.explanation;
+        } else {
+          missedQList.push(`Q${qNum} (${cfg.teks})`);
+          missedTeksSet.add(cfg.teks);
+          card.classList.add('border-rose-300');
+          badge.classList.add('bg-rose-100', 'text-rose-800');
+          badge.textContent = '✗ Review Needed';
+          feedback.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+          feedback.textContent = cfg.explanation;
+        }
+      });
+
+      appState.attempts += 1;
+      appState.baseScore = correctCount;
+      const maxRecoverable = 24 - correctCount;
+      if (appState.bonusPoints > maxRecoverable) {
+        appState.bonusPoints = maxRecoverable;
+      }
+      appState.missedQuestions = missedQList;
+      appState.missedTeks = Array.from(missedTeksSet);
+
+      updateScoreAndMasteryUI(true);
+      saveToLocalStorage();
+    }
+
+    function calculateEffectiveGrade() {
+      const totalEarned = Math.min(24, appState.baseScore + appState.bonusPoints);
+      const percent = Math.round((totalEarned / 24) * 100);
+      return { totalEarned, percent };
+    }
+
+    function updateScoreAndMasteryUI(isFreshGrade = false) {
+      const resultsPanel = document.getElementById('results-panel');
+      resultsPanel.classList.remove('hidden');
+
+      const { totalEarned, percent } = calculateEffectiveGrade();
+      const passed = percent >= REQUIRED_GOAL;
+
+      document.getElementById('base-score-fraction').textContent = `${appState.baseScore} / 24`;
+      document.getElementById('bonus-score-display').textContent = `+${appState.bonusPoints} pts`;
+      document.getElementById('final-score-percent').textContent = `${percent}%`;
+      document.getElementById('attempt-counter-display').textContent = `Attempt #${appState.attempts}`;
+
+      const headerBadge = document.getElementById('header-score-badge');
+      headerBadge.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+      headerBadge.classList.add('flex');
+      document.getElementById('header-score-value').textContent = `${percent}%`;
+      if (passed) {
+        headerBadge.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+      } else {
+        headerBadge.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+      }
+
+      const gateBanner = document.getElementById('mastery-gate-banner');
+      const remediationSection = document.getElementById('remediation-section');
+      const turnInContainer = document.getElementById('turn-in-container');
+
+      gateBanner.className = 'p-5 rounded-2xl border-2 transition-all';
+
+      if (passed) {
+        gateBanner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+        gateBanner.innerHTML = `
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-lg">🎉</div>
+            <div>
+              <h4 class="font-extrabold text-base sm:text-lg text-emerald-900">Mastery Goal Achieved! (${percent}% ≥ ${REQUIRED_GOAL}% Required)</h4>
+              <p class="text-xs sm:text-sm text-emerald-800 mt-1">Great work! You scored <strong>${totalEarned}/24 (${percent}%)</strong> for <strong>${COURSE_LEVEL}</strong>. Your teacher submission button is now unlocked below!</p>
+            </div>
+          </div>
+        `;
+        turnInContainer.classList.remove('hidden');
+        if (appState.missedTeks.length === 0) {
+          remediationSection.classList.add('hidden');
+        }
+        if (isFreshGrade) {
+          showToast(`Awesome! You reached ${percent}% and unlocked teacher submission!`, '🎉');
+        }
+      } else {
+        const pointsNeeded = Math.ceil((REQUIRED_GOAL / 100) * 24) - totalEarned;
+        gateBanner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        gateBanner.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-lg">🔒</div>
+              <div>
+                <h4 class="font-extrabold text-base sm:text-lg text-rose-900">Keep Practicing to Unlock Submission (${percent}% / ${REQUIRED_GOAL}% Goal)</h4>
+                <p class="text-xs sm:text-sm text-rose-800 mt-1">You currently have <strong>${totalEarned}/24 (${percent}%)</strong>. You need <strong>${pointsNeeded} more point${pointsNeeded === 1 ? '' : 's'}</strong> to reach your <strong>${REQUIRED_GOAL}% (${COURSE_LEVEL})</strong> goal. Fix your missed questions above OR complete the targeted follow-up practice questions below!</p>
+              </div>
+            </div>
+            <button type="button" onclick="scrollToFirstMissed()" class="shrink-0 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+              ↑ Fix Missed Answers on Study Guide
+            </button>
+          </div>
+        `;
+        turnInContainer.classList.add('hidden');
+        remediationSection.classList.remove('hidden');
+
+        if (isFreshGrade || appState.activeRemediation.length === 0) {
+          generateRemediationQuestions(false);
+        }
+        if (isFreshGrade) {
+          showToast(`Current score: ${percent}%. Complete follow-up practice to reach ${REQUIRED_GOAL}%!`, '📚');
+        }
+      }
+
+      if (isFreshGrade) {
+        resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function scrollToFirstMissed() {
+      const keys = Object.keys(QUESTION_CONFIG);
+      for (const k of keys) {
+        if (!QUESTION_CONFIG[k].check()) {
+          const el = document.getElementById(`card-${k}`);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // TARGETED REMEDIATION ("PRACTICE WHAT I MISSED")
+    // =========================================================================
+    function generateRemediationQuestions(forceNewSet = false) {
+      const container = document.getElementById('remediation-questions-container');
+      container.innerHTML = '';
+
+      const targetTeks = appState.missedTeks.length > 0 ? appState.missedTeks : Object.keys(REMEDIATION_BANK);
+      const selectedQuestions = [];
+      const usedIds = new Set(forceNewSet ? appState.activeRemediation.map((q) => q.id) : []);
+
+      targetTeks.forEach((teks) => {
+        const pool = REMEDIATION_BANK[teks] || [];
+        const available = pool.filter((q) => !usedIds.has(q.id));
+        const pickPool = available.length > 0 ? available : pool;
+        if (pickPool.length > 0) {
+          const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+          selectedQuestions.push(chosen);
+          usedIds.add(chosen.id);
+        }
+      });
+
+      while (selectedQuestions.length < Math.min(4, targetTeks.length + 1)) {
+        const randomTeks = targetTeks[selectedQuestions.length % targetTeks.length];
+        const pool = REMEDIATION_BANK[randomTeks] || [];
+        const extra = pool.find((q) => !usedIds.has(q.id));
+        if (!extra) break;
+        selectedQuestions.push(extra);
+        usedIds.add(extra.id);
+      }
+
+      appState.activeRemediation = selectedQuestions;
+      appState.remediationResults = {};
+
+      selectedQuestions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.id = `rem-card-${item.id}`;
+        card.className = 'p-4 sm:p-5 rounded-xl bg-white border border-amber-200 shadow-xs space-y-3';
+
+        const optionsHtml = item.options.map((opt) => {
+          const letter = opt.charAt(0);
+          return `
+            <label class="flex items-center gap-3 p-2.5 rounded-lg border border-slate-200 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="radio" name="${item.id}" value="${letter}" class="w-4 h-4 text-amber-600 focus:ring-amber-500" />
+              <span class="text-sm text-slate-800">${opt}</span>
+            </label>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded mb-1">Follow-Up #${index + 1} • TEKS ${item.teks}</span>
+              <p class="font-semibold text-slate-900 text-sm sm:text-base">${item.prompt}</p>
+            </div>
+            <span id="rem-badge-${item.id}" class="hidden shrink-0 text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <div class="space-y-2">${optionsHtml}</div>
+          <div id="rem-fb-${item.id}" class="hidden p-2.5 rounded-lg text-xs font-medium"></div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (forceNewSet) {
+        showToast('Loaded fresh practice questions for your missed topics!', '🔄');
+      }
+    }
+
+    function gradeRemediationQuestions() {
+      if (appState.activeRemediation.length === 0) return;
+      let newlyEarned = 0;
+
+      appState.activeRemediation.forEach((item) => {
+        const chosen = getRadio(item.id);
+        const isCorrect = chosen === item.ans;
+        const card = document.getElementById(`rem-card-${item.id}`);
+        const badge = document.getElementById(`rem-badge-${item.id}`);
+        const fb = document.getElementById(`rem-fb-${item.id}`);
+
+        badge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'bg-rose-50', 'text-rose-900');
+
+        if (isCorrect) {
+          if (!appState.remediationResults[item.id]) {
+            appState.remediationResults[item.id] = true;
+            newlyEarned++;
+          }
+          card.classList.remove('border-amber-200', 'border-rose-300');
+          card.classList.add('border-emerald-400');
+          badge.classList.add('bg-emerald-100', 'text-emerald-800');
+          badge.textContent = '✓ +1 Recovery Pt';
+          fb.classList.add('bg-emerald-50', 'text-emerald-900');
+          fb.textContent = `Correct! ${item.explain}`;
+        } else {
+          card.classList.remove('border-amber-200');
+          card.classList.add('border-rose-300');
+          badge.classList.add('bg-rose-100', 'text-rose-800');
+          badge.textContent = '✗ Try Again';
+          fb.classList.add('bg-rose-50', 'text-rose-900');
+          fb.textContent = `Not quite — ${item.explain}`;
+        }
+      });
+
+      const maxRecoverable = 24 - appState.baseScore;
+      appState.bonusPoints = Math.min(maxRecoverable, appState.bonusPoints + newlyEarned);
+      updateScoreAndMasteryUI(false);
+      saveToLocalStorage();
+
+      const { percent } = calculateEffectiveGrade();
+      if (percent >= REQUIRED_GOAL) {
+        showToast(`You reached ${percent}%! Teacher submission is now unlocked!`, '🎉');
+      } else {
+        showToast(`Earned +${newlyEarned} recovery point(s). Current grade: ${percent}% (Goal: ${REQUIRED_GOAL}%).`, '⭐');
+      }
+    }
+
+    // =========================================================================
+    // DIRECT SILENT SUBMISSION TO GOOGLE FORM / GOOGLE SHEETS
+    // =========================================================================
+    function generateVerificationCode(name, teacher, period, scoreStr) {
+      const raw = `${name.trim().toLowerCase()}|${teacher}|${period}|${scoreStr}|SCI6-2026`;
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash).toString(16).toUpperCase().padStart(6, '0').slice(0, 6);
+    }
+
+    async function submitResultsToGoogleForm() {
+      const nameInput = document.getElementById('student-name');
+      const teacherSelect = document.getElementById('teacher-name');
+      const periodSelect = document.getElementById('student-period');
+
+      const studentName = nameInput.value.trim();
+      const teacher = teacherSelect.value;
+      const period = periodSelect.value;
+
+      if (!studentName) {
+        showToast('Please enter your Student Name at the top before submitting.', '⚠️');
+        nameInput.focus();
+        nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (!teacher) {
+        showToast('Please select your Teacher at the top before submitting.', '⚠️');
+        teacherSelect.focus();
+        teacherSelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (!period) {
+        showToast('Please select your Class Period at the top before submitting.', '⚠️');
+        periodSelect.focus();
+        periodSelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const { totalEarned, percent } = calculateEffectiveGrade();
+      if (percent < REQUIRED_GOAL) {
+        showToast(`You must reach ${REQUIRED_GOAL}% mastery before submitting.`, '🔒');
+        return;
+      }
+
+      const submitBtn = document.getElementById('google-submit-btn');
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>⏳ Sending to Teacher...</span>';
+
+      const basePct = Math.round((appState.baseScore / 24) * 100);
+      const initialScoreText = `${appState.baseScore}/24 (${basePct}%)`;
+      const finalScoreText = `${totalEarned}/24 (${percent}%)`;
+      const masteryStatusText = `PASSED - ${COURSE_LEVEL} (${REQUIRED_GOAL}% Goal)`;
+      const missedSummaryText = appState.missedQuestions.length > 0 ? appState.missedQuestions.join(', ') : 'None (24/24 Perfect)';
+      const code = generateVerificationCode(studentName, teacher, period, finalScoreText);
+      const timestamp = new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+
+      const formData = new URLSearchParams();
+      formData.append(ENTRY_IDS.teacher, teacher);
+      formData.append(ENTRY_IDS.courseLevel, `${COURSE_LEVEL} (${REQUIRED_GOAL}%)`);
+      formData.append(ENTRY_IDS.period, period);
+      formData.append(ENTRY_IDS.studentName, studentName);
+      formData.append(ENTRY_IDS.initialScore, initialScoreText);
+      formData.append(ENTRY_IDS.finalScore, finalScoreText);
+      formData.append(ENTRY_IDS.masteryStatus, masteryStatusText);
+      formData.append(ENTRY_IDS.missedSummary, `${missedSummaryText} [Code: #${code}]`);
+
+      try {
+        await fetch(GOOGLE_FORM_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: formData.toString()
+        });
+
+        appState.hasSubmittedToGoogle = true;
+        saveToLocalStorage();
+
+        // Display tamper-evident receipt
+        const receiptBox = document.getElementById('submission-receipt');
+        const receiptCode = document.getElementById('receipt-code');
+        const receiptDetails = document.getElementById('receipt-details');
+
+        receiptCode.textContent = `VERIFIED: #${code}`;
+        receiptDetails.innerHTML = `
+          <div><strong>Student:</strong> ${escapeHtml(studentName)}</div>
+          <div><strong>Teacher:</strong> ${escapeHtml(teacher)} (${escapeHtml(period)})</div>
+          <div><strong>Course Level:</strong> ${COURSE_LEVEL} (${REQUIRED_GOAL}% Goal)</div>
+          <div><strong>Final Score:</strong> <span class="text-emerald-700 font-bold">${finalScoreText}</span></div>
+          <div><strong>Initial Score:</strong> ${initialScoreText} (+${appState.bonusPoints} recovery pts)</div>
+          <div><strong>Timestamp:</strong> ${timestamp}</div>
+        `;
+        receiptBox.classList.remove('hidden');
+        receiptBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        submitBtn.innerHTML = '<span>✅ Submitted to Teacher</span>';
+        submitBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+        submitBtn.classList.add('bg-slate-700', 'hover:bg-slate-800');
+        submitBtn.disabled = false;
+
+        showToast('Success! Your score has been sent to your teacher!', '🎉');
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+        showToast('Network hiccup while sending. Please check your Wi-Fi and click Submit again.', '⚠️');
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // LOCALSTORAGE AUTO-SAVE & RESTORE
+    // =========================================================================
+    function saveToLocalStorage() {
+      try {
+        const payload = {
+          meta: {
+            name: document.getElementById('student-name').value,
+            teacher: document.getElementById('teacher-name').value,
+            period: document.getElementById('student-period').value
+          },
+          inputs: {
+            q1: getChecked('q1'),
+            q2: getChecked('q2'),
+            q3a: document.getElementById('q3a-val').value,
+            q3b: document.getElementById('q3b-val').value,
+            q3bDir: document.getElementById('q3b-dir').value,
+            q4: getRadio('q4'),
+            q5a: getRadio('q5a'),
+            q5b: getRadio('q5b'),
+            q6: getRadio('q6'),
+            q7_1: document.getElementById('q7-1').value,
+            q7_2: document.getElementById('q7-2').value,
+            q8: getChecked('q8'),
+            q9: getRadio('q9'),
+            q10: getRadio('q10'),
+            q11: getChecked('q11'),
+            q12: getRadio('q12'),
+            q13_loc: document.getElementById('q13-loc').value,
+            q13_hemi: document.getElementById('q13-hemi').value,
+            q13_dir: document.getElementById('q13-dir').value,
+            q14: getChecked('q14'),
+            q15_1: document.getElementById('q15-1').value,
+            q15_2: document.getElementById('q15-2').value,
+            q15_3: document.getElementById('q15-3').value,
+            q15_4: document.getElementById('q15-4').value,
+            q16: getRadio('q16'),
+            q17_1: document.getElementById('q17-1').value,
+            q17_2: document.getElementById('q17-2').value,
+            q18: getRadio('q18'),
+            q19: getChecked('q19'),
+            q20: getRadio('q20'),
+            q21_8: getRadio('q21-8'),
+            q21_15: getRadio('q21-15'),
+            q21_23: getRadio('q21-23'),
+            q21_30: getRadio('q21-30'),
+            q22: getRadio('q22'),
+            q23: getRadio('q23'),
+            q24_left: document.getElementById('q24-left').value,
+            q24_right: document.getElementById('q24-right').value
+          },
+          appState
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+
+        if (data.meta) {
+          document.getElementById('student-name').value = data.meta.name || '';
+          const teacherSelect = document.getElementById('teacher-name');
+          if (!teacherSelect.disabled && data.meta.teacher && ALLOWED_TEACHERS.includes(data.meta.teacher)) {
+            teacherSelect.value = data.meta.teacher;
+          }
+          document.getElementById('student-period').value = data.meta.period || '';
+        }
+
+        const inp = data.inputs || {};
+        const setChecked = (name, arr) => {
+          if (!Array.isArray(arr)) return;
+          document.querySelectorAll(`input[name="${name}"]`).forEach((el) => {
+            el.checked = arr.includes(el.value);
+          });
+        };
+        const setRadio = (name, val) => {
+          if (!val) return;
+          const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
+          if (el) el.checked = true;
+        };
+
+        setChecked('q1', inp.q1);
+        setChecked('q2', inp.q2);
+        if (inp.q3a !== undefined) document.getElementById('q3a-val').value = inp.q3a;
+        if (inp.q3b !== undefined) document.getElementById('q3b-val').value = inp.q3b;
+        if (inp.q3bDir) document.getElementById('q3b-dir').value = inp.q3bDir;
+        setRadio('q4', inp.q4);
+        setRadio('q5a', inp.q5a);
+        setRadio('q5b', inp.q5b);
+        setRadio('q6', inp.q6);
+        if (inp.q7_1) document.getElementById('q7-1').value = inp.q7_1;
+        if (inp.q7_2) document.getElementById('q7-2').value = inp.q7_2;
+        setChecked('q8', inp.q8);
+        setRadio('q9', inp.q9);
+        setRadio('q10', inp.q10);
+        setChecked('q11', inp.q11);
+        setRadio('q12', inp.q12);
+        if (inp.q13_loc) document.getElementById('q13-loc').value = inp.q13_loc;
+        if (inp.q13_hemi) document.getElementById('q13-hemi').value = inp.q13_hemi;
+        if (inp.q13_dir) document.getElementById('q13-dir').value = inp.q13_dir;
+        setChecked('q14', inp.q14);
+        if (inp.q15_1) document.getElementById('q15-1').value = inp.q15_1;
+        if (inp.q15_2) document.getElementById('q15-2').value = inp.q15_2;
+        if (inp.q15_3) document.getElementById('q15-3').value = inp.q15_3;
+        if (inp.q15_4) document.getElementById('q15-4').value = inp.q15_4;
+        setRadio('q16', inp.q16);
+        if (inp.q17_1) document.getElementById('q17-1').value = inp.q17_1;
+        if (inp.q17_2) document.getElementById('q17-2').value = inp.q17_2;
+        setRadio('q18', inp.q18);
+        setChecked('q19', inp.q19);
+        setRadio('q20', inp.q20);
+        setRadio('q21-8', inp.q21_8);
+        setRadio('q21-15', inp.q21_15);
+        setRadio('q21-23', inp.q21_23);
+        setRadio('q21-30', inp.q21_30);
+        setRadio('q22', inp.q22);
+        setRadio('q23', inp.q23);
+        if (inp.q24_left) document.getElementById('q24-left').value = inp.q24_left;
+        if (inp.q24_right) document.getElementById('q24-right').value = inp.q24_right;
+
+        if (data.appState) {
+          appState = { ...appState, ...data.appState };
+        }
+      } catch (e) {
+        // Ignore parse errors
+      }
+    }
+
+    function confirmResetAll() {
+      closeResetModal();
+      localStorage.removeItem(STORAGE_KEY);
+      window.location.reload();
+    }
+
+    // =========================================================================
+    // INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMoonCalendar();
+      renderTideGraph();
+      applyTeacherUrlParam();
+      loadFromLocalStorage();
+      updateProgress();
+
+      document.querySelectorAll('input, select').forEach((el) => {
+        el.addEventListener('change', updateProgress);
+        el.addEventListener('input', updateProgress);
+      });
+    });
+  </script>
+</body>
+</html>
